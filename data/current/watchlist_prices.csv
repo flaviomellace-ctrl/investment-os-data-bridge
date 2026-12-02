@@ -1,14 +1,14 @@
 ticker,date,close,prev_close,change_pct,status,source,fetched_at_utc
-SYF,2026-11-30,68.2,69.77,-2.25,PRESENT,api.nasdaq.com historical,2026-12-01T23:08:40Z
-CMCSA,2026-11-30,25.6,26.08,-1.84,PRESENT,api.nasdaq.com historical,2026-12-01T23:08:40Z
-AMP,2026-11-30,504.38,507.12,-0.54,PRESENT,api.nasdaq.com historical,2026-12-01T23:08:40Z
-ADBE,2026-11-30,226.43,234.79,-3.56,PRESENT,api.nasdaq.com historical,2026-12-01T23:08:40Z
-CHTR,2026-11-30,150.23,153.87,-2.37,PRESENT,api.nasdaq.com historical,2026-12-01T23:08:40Z
-MGM,2026-11-30,34.74,35.29,-1.56,PRESENT,api.nasdaq.com historical,2026-12-01T23:08:40Z
-TROW,2026-11-30,105.25,106.57,-1.24,PRESENT,api.nasdaq.com historical,2026-12-01T23:08:40Z
-NEM,2026-11-30,105.56,106.87,-1.23,PRESENT,api.nasdaq.com historical,2026-12-01T23:08:40Z
-FIX,2026-11-30,1153.02,1128.64,2.16,PRESENT,api.nasdaq.com historical,2026-12-01T23:08:40Z
-ANET,2026-11-30,182.13,174.73,4.24,PRESENT,api.nasdaq.com historical,2026-12-01T23:08:40Z
-KO,2026-11-30,95.94,97.4,-1.5,PRESENT,api.nasdaq.com historical,2026-12-01T23:08:40Z
-JNJ,2026-11-30,270.96,275.51,-1.65,PRESENT,api.nasdaq.com historical,2026-12-01T23:08:40Z
-TMO,2026-11-30,687.9,683.04,0.71,PRESENT,api.nasdaq.com historical,2026-12-01T23:08:40Z
+SYF,2026-12-01,67.06,68.2,-1.67,PRESENT,api.nasdaq.com historical,2026-12-02T16:48:26Z
+CMCSA,2026-12-01,25.35,25.6,-0.98,PRESENT,api.nasdaq.com historical,2026-12-02T16:48:26Z
+AMP,2026-12-01,504.79,504.38,0.08,PRESENT,api.nasdaq.com historical,2026-12-02T16:48:26Z
+ADBE,2026-12-01,223.14,226.43,-1.45,PRESENT,api.nasdaq.com historical,2026-12-02T16:48:26Z
+CHTR,2026-12-01,146.86,150.23,-2.24,PRESENT,api.nasdaq.com historical,2026-12-02T16:48:26Z
+MGM,2026-12-01,34.34,34.74,-1.15,PRESENT,api.nasdaq.com historical,2026-12-02T16:48:26Z
+TROW,2026-12-01,104.77,105.25,-0.46,PRESENT,api.nasdaq.com historical,2026-12-02T16:48:26Z
+NEM,2026-12-01,106.07,105.56,0.48,PRESENT,api.nasdaq.com historical,2026-12-02T16:48:26Z
+FIX,2026-12-01,1222.06,1153.02,5.99,PRESENT,api.nasdaq.com historical,2026-12-02T16:48:26Z
+ANET,2026-12-01,195.71,182.13,7.46,PRESENT,api.nasdaq.com historical,2026-12-02T16:48:26Z
+KO,2026-12-01,93.98,95.94,-2.04,PRESENT,api.nasdaq.com historical,2026-12-02T16:48:26Z
+JNJ,2026-12-01,265.81,270.96,-1.9,PRESENT,api.nasdaq.com historical,2026-12-02T16:48:26Z
+TMO,2026-12-01,676.96,687.9,-1.59,PRESENT,api.nasdaq.com historical,2026-12-02T16:48:26Z
