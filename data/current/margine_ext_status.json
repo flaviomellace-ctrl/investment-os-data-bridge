@@ -1,6 +1,6 @@
 {
- "fetched_at_utc": "2026-12-02T00:23:00Z",
- "present": 1110,
+ "fetched_at_utc": "2026-12-03T05:38:27Z",
+ "present": 1109,
  "total": 1118,
  "status": {
   "AVGO": "PRESENT",
@@ -455,7 +455,7 @@
   "LII": "PRESENT",
   "IT": "PRESENT",
   "TKO": "PRESENT",
-  "AES": "PRESENT",
+  "AES": "MISSING (serie corta)",
   "DECK": "PRESENT",
   "ALGN": "PRESENT",
   "UDR": "PRESENT",
