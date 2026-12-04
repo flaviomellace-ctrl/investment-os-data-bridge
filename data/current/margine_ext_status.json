@@ -1,6 +1,6 @@
 {
- "fetched_at_utc": "2026-12-03T06:26:46Z",
- "present": 1109,
+ "fetched_at_utc": "2026-12-04T06:24:58Z",
+ "present": 1108,
  "total": 1118,
  "status": {
   "AVGO": "PRESENT",
@@ -446,7 +446,7 @@
   "CSGP": "PRESENT",
   "MKC": "PRESENT",
   "DPZ": "PRESENT",
-  "TECH": "PRESENT",
+  "TECH": "MISSING (serie corta)",
   "HII": "PRESENT",
   "ROL": "PRESENT",
   "PNR": "PRESENT",
