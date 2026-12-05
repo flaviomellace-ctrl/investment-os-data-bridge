@@ -29,8 +29,10 @@ jobs:
         run: |
           set -euo pipefail
           mkdir -p work
-          D33=$(for f in $(find work/d33 -type f -name '*.csv'); do s=$(sha256sum "$f" | cut -d' ' -f1); [ "$s" = e7f69c5c8d54c232687f4e63ee1056994ce6960031af04096f92600843688f51 ] && echo "$f"; done | head -1)
-          test -n "$D33" || { find work/d33 -type f; echo "DATA33 not found"; exit 1; }
+          find work/d33 -type f | head -20
+          D33=$(python -c "import hashlib,pathlib;print(next((str(f) for f in pathlib.Path('work/d33').rglob('*') if f.is_file() and hashlib.sha256(f.read_bytes()).hexdigest()=='e7f69c5c8d54c232687f4e63ee1056994ce6960031af04096f92600843688f51'),''))")
+          test -n "$D33" || { echo "DATA33 not found"; exit 1; }
+          echo "DATA33=$D33"
           git show b0400e7:data/current/sp500_fundamentals.csv > work/base_old.csv
           git show 757e2d3:data/current/sp500_fundamentals.csv > work/base_20261109.csv
           python src/br04_data34_market_rebase.py --candidate "$D33" --old-base work/base_old.csv --new-base work/base_20261109.csv --out work/d34
