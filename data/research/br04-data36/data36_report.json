@@ -1,0 +1,23 @@
+{
+ "schema": "br04_data36_market_refresh_v1",
+ "status": "RESEARCH_NOT_PROMOTED",
+ "base": "DATA35",
+ "input_sha256": "0e9e95c2b1138440d755fd786280a0e203edf9fe5d790fc2f27ffd8387da2e22",
+ "old_market_base_sha256": "b5cd5a7f8d36c34b48f1639be3b6373abe320c87d7e1b347bf9151046f0d5c8e",
+ "market_source": "NASDAQ_PUBLIC_SCREENER",
+ "market_retrieved_at_utc": "2026-12-05T12:49:23Z",
+ "screener_sha256": "d5160392b7f7de534572b9ba71714cc673bdd3831d4b4bdb73e529672ff634b7",
+ "screener_rows": 7333,
+ "candidate_sha256": "7906a739dfcfa2c4c1a7051749d89bae52fb4b0bfd3db99c8d72c0da62d4f7e5",
+ "rows": 504,
+ "columns": 285,
+ "market_field_changes": 1514,
+ "market_missing": [
+  "KVUE",
+  "TECH",
+  "AES",
+  "BF.B",
+  "2602335D"
+ ],
+ "change": "market fields only; fundamentals byte-preserved"
+}

@@ -1,0 +1,236 @@
+{
+ "old_queue": [
+  "SYF",
+  "CMCSA",
+  "AMP",
+  "ADBE",
+  "CHTR",
+  "MGM",
+  "TROW",
+  "NEM",
+  "FIX",
+  "ANET"
+ ],
+ "new_queue": [
+  [
+   "SYF",
+   "V"
+  ],
+  [
+   "INTU",
+   "V"
+  ],
+  [
+   "ADBE",
+   "V"
+  ],
+  [
+   "FISV",
+   "V"
+  ],
+  [
+   "CMCSA",
+   "V"
+  ],
+  [
+   "AMP",
+   "V"
+  ],
+  [
+   "TROW",
+   "V"
+  ],
+  [
+   "NEM",
+   "I"
+  ],
+  [
+   "FIX",
+   "I"
+  ],
+  [
+   "ANET",
+   "I"
+  ]
+ ],
+ "top30_lane_v": [
+  [
+   "SYF",
+   100.0,
+   100.0
+  ],
+  [
+   "INTU",
+   98.6,
+   90.7
+  ],
+  [
+   "ADBE",
+   98.3,
+   89.7
+  ],
+  [
+   "FISV",
+   96.9,
+   79.3
+  ],
+  [
+   "CMCSA",
+   96.4,
+   76.2
+  ],
+  [
+   "AMP",
+   95.9,
+   90.2
+  ],
+  [
+   "TROW",
+   94.7,
+   70.7
+  ],
+  [
+   "CHTR",
+   94.6,
+   63.9
+  ],
+  [
+   "MGM",
+   94.5,
+   63.3
+  ],
+  [
+   "APTV",
+   94.2,
+   61.4
+  ],
+  [
+   "BKNG",
+   93.9,
+   87.8
+  ],
+  [
+   "LULU",
+   92.9,
+   83.8
+  ],
+  [
+   "EXPE",
+   91.7,
+   77.8
+  ],
+  [
+   "RJF",
+   90.5,
+   83.7
+  ],
+  [
+   "PYPL",
+   90.4,
+   81.8
+  ],
+  [
+   "DVA",
+   89.7,
+   70.6
+  ],
+  [
+   "CRM",
+   86.7,
+   85.2
+  ],
+  [
+   "UHS",
+   82.2,
+   79.2
+  ],
+  [
+   "SCHW",
+   81.8,
+   85.0
+  ],
+  [
+   "AXP",
+   77.5,
+   75.4
+  ],
+  [
+   "GEN",
+   76.9,
+   81.4
+  ],
+  [
+   "UBER",
+   75.9,
+   79.8
+  ],
+  [
+   "TMUS",
+   75.3,
+   86.1
+  ],
+  [
+   "NEM",
+   72.6,
+   98.5
+  ],
+  [
+   "JPM",
+   71.6,
+   74.6
+  ],
+  [
+   "UAL",
+   70.4,
+   69.5
+  ],
+  [
+   "BSX",
+   68.7,
+   85.9
+  ],
+  [
+   "HCA",
+   61.8,
+   66.9
+  ],
+  [
+   "RF",
+   59.3,
+   70.8
+  ],
+  [
+   "APO",
+   58.2,
+   86.9
+  ]
+ ],
+ "ios_gate_counts_new": {
+  "AFFO MISSING: FFO e capex di manutenzione non separati": 17,
+  "BQS<60": 152,
+  "CALCULABLE": 200,
+  "SBC MISSING/CONFLICTING": 17,
+  "book value / ROE / crescita sostenibile MISSING": 3,
+  "capex MISSING/CONFLICTING": 24,
+  "cassa operativa MISSING/CONFLICTING": 2,
+  "combined ratio MISSING: sottoscrizione non valutabile": 15,
+  "coverage<70": 1,
+  "guarded growth inputs MISSING/CONFLICTING": 56,
+  "market cap MISSING/CONFLICTING": 4,
+  "share_change MISSING/CONFLICTING": 13
+ },
+ "ios_gate_counts_old": {
+  "AFFO MISSING: FFO e capex di manutenzione non separati": 17,
+  "BQS<60": 152,
+  "CALCULABLE": 201,
+  "SBC MISSING/CONFLICTING": 18,
+  "book value / ROE / crescita sostenibile MISSING": 3,
+  "capex MISSING/CONFLICTING": 24,
+  "cassa operativa MISSING/CONFLICTING": 2,
+  "combined ratio MISSING: sottoscrizione non valutabile": 15,
+  "coverage<70": 1,
+  "guarded growth inputs MISSING/CONFLICTING": 56,
+  "market cap MISSING/CONFLICTING": 2,
+  "share_change MISSING/CONFLICTING": 13
+ }
+}
