@@ -1,0 +1,68 @@
+name: V4.2 queue refresh (DATA36, research)
+on:
+  push:
+    branches: [claude/v42-queue-refresh-20261205]
+    paths: ['.github/workflows/v42-queue-refresh.yml', 'src/br04_data36_market_refresh.py', 'src/v42_queue_compare.py']
+permissions:
+  contents: write
+  actions: read
+jobs:
+  refresh:
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: pip install -r requirements.txt
+      - name: Download DATA33 artifact (run 42500695328)
+        uses: actions/download-artifact@v4
+        with:
+          name: data33-rebased-research
+          run-id: 42500695328
+          github-token: ${{ secrets.GITHUB_TOKEN }}
+          path: work/d33
+      - name: Rebuild DATA34 and DATA35 and verify hashes
+        run: |
+          set -euo pipefail
+          mkdir -p work
+          D33=$(for f in $(find work/d33 -type f -name '*.csv'); do s=$(sha256sum "$f" | cut -d' ' -f1); [ "$s" = e7f69c5c8d54c232687f4e63ee1056994ce6960031af04096f92600843688f51 ] && echo "$f"; done | head -1)
+          test -n "$D33" || { find work/d33 -type f; echo "DATA33 not found"; exit 1; }
+          git show b0400e7:data/current/sp500_fundamentals.csv > work/base_old.csv
+          git show 757e2d3:data/current/sp500_fundamentals.csv > work/base_20261109.csv
+          python src/br04_data34_market_rebase.py --candidate "$D33" --old-base work/base_old.csv --new-base work/base_20261109.csv --out work/d34
+          echo "c01d2d3cda520191d7167d4dfc6a64794ab0000af27ca159e36a26699ea7118d  work/d34/DATA34_RESEARCH_NOT_PROMOTED.csv" | sha256sum -c
+          python src/br04_data35_lease_fill.py work/d34/DATA34_RESEARCH_NOT_PROMOTED.csv snapshots/out/data34-20261114/sec_reread.csv data/research/br04-data34/evidence_v1.json work/d35
+          echo "0e9e95c2b1138440d755fd786280a0e203edf9fe5d790fc2f27ffd8387da2e22  work/d35/DATA35_RESEARCH_NOT_PROMOTED.csv" | sha256sum -c
+          cmp work/d35/evidence_DATA35_v1.json data/research/br04-data35/evidence_DATA35_v1.json && echo "evidence DATA35 identical"
+      - name: Control run on DATA35 (must reproduce the 14/11 run)
+        run: |
+          set -euo pipefail
+          python src/v42_integrated_pipeline.py --candidate work/d35/DATA35_RESEARCH_NOT_PROMOTED.csv --evidence data/research/br04-data35/evidence_DATA35_v1.json --registry docs/evidence/economic_registry_verified.json --out work/run35
+          python -c "import json;s=json.load(open('work/run35/integrated_summary.json'));print(s['integrated_run_sha256']);assert s['integrated_run_sha256']=='1334ae12f45beb4ff82408396897a52600b6a3c0e231bfc3b78169de3b40098e','control run not reproduced'"
+      - name: Fresh market read (Nasdaq public screener) and DATA36
+        run: |
+          set -euo pipefail
+          TS=$(date -u +%Y-%m-%dT%H:%M:%SZ)
+          curl -sS --fail --max-time 60 -H 'User-Agent: Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/120.0 Safari/537.36' -H 'Accept: application/json, text/plain, */*' -H 'Referer: https://www.nasdaq.com/' 'https://api.nasdaq.com/api/screener/stocks?tableonly=true&limit=10000&offset=0&download=true' -o work/screener.json
+          python src/br04_data36_market_refresh.py work/d35/DATA35_RESEARCH_NOT_PROMOTED.csv work/base_20261109.csv work/screener.json "$TS" work/d36
+          python src/v42_integrated_pipeline.py --candidate work/d36/DATA36_RESEARCH_NOT_PROMOTED.csv --evidence data/research/br04-data35/evidence_DATA35_v1.json --registry docs/evidence/economic_registry_verified.json --out work/run36
+          python src/v42_operational_report.py work/run36/integrated_run.json work/OPERATIONAL_REPORT_DATA36.md
+          python src/v42_queue_compare.py work/run35/integrated_run.json work/run36/integrated_run.json work/d36/DATA36_RESEARCH_NOT_PROMOTED.csv work/compare
+      - name: Commit research outputs
+        run: |
+          set -euo pipefail
+          D=data/research/br04-data36
+          mkdir -p $D
+          cp work/d36/data36_report.json work/run36/integrated_summary.json work/OPERATIONAL_REPORT_DATA36.md work/compare/QUEUE_AND_RANKS.csv work/compare/queue_compare.json $D/
+          gzip -9 -c work/d36/DATA36_RESEARCH_NOT_PROMOTED.csv > $D/DATA36_RESEARCH_NOT_PROMOTED.csv.gz
+          gzip -9 -c work/run36/integrated_run.json > $D/integrated_run.json.gz
+          sha256sum work/d36/DATA36_RESEARCH_NOT_PROMOTED.csv work/run36/integrated_run.json work/screener.json > $D/SHA256SUMS
+          git config user.name "github-actions[bot]"
+          git config user.email "github-actions[bot]@users.noreply.github.com"
+          git add $D
+          git commit -m "DATA36 (research, not promoted): market-only refresh of DATA35 and integrated run" || echo "nothing to commit"
+          git push
