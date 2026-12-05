@@ -1,4 +1,5 @@
 # Lista d attesa, coda di approfondimento e da_non_puntare (RADAR_WATCHLIST.json)
+# 2026-12-05: aggiunti INTU e FISV (entrati in coda con DATA36); CHTR resta per la verifica in avanti della lista congelata del 12/11
 SYF
 CMCSA
 AMP
@@ -9,6 +10,8 @@ TROW
 NEM
 FIX
 ANET
+INTU
+FISV
 KO
 JNJ
 TMO
