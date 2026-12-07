@@ -1,0 +1,40 @@
+name: Sentinel log
+
+# 07/12/2026 (approvazione di Flavio): ogni esecuzione del Daily Sentinel, anche NO ALERT, lascia una riga
+# in data/sentinel/run_log.jsonl (append-only). Il Sentinel passa la riga come input del dispatch:
+# l'input è trattato come dato (variabile d'ambiente, validato da src/sentinel_log.py), mai come comando.
+
+on:
+  workflow_dispatch:
+    inputs:
+      entry:
+        description: "Riga JSON del registro (run_at_utc, outcome, ...)"
+        required: true
+
+permissions:
+  contents: write
+
+concurrency:
+  group: sentinel-log
+  cancel-in-progress: false
+
+jobs:
+  append:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Aggiungi riga
+        env:
+          SENTINEL_ENTRY: ${{ inputs.entry }}
+        run: python src/sentinel_log.py
+      - name: Commit
+        run: |
+          git config user.name "investment-os-data-bridge[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add data/sentinel/run_log.jsonl
+          git commit -m "log: daily sentinel $(date -u +'%Y-%m-%dT%H:%M:%SZ')"
+          for i in 1 2 3 4 5; do git pull --rebase -q && git push && break; sleep 5; done

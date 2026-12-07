@@ -1,0 +1,77 @@
+name: Sentinel data
+
+# 07/12/2026 (approvazione di Flavio): gli orari pianificati di GitHub partivano con 6-19 ore di ritardo,
+# quindi il Daily Sentinel leggeva dati del giorno prima. Il Sentinel avvia questo workflow a mano
+# (workflow_dispatch parte subito), ne attende la fine e solo dopo legge i file.
+# Un solo job, in ordine: prezzi, campanelli EARLY WARNING, filing SEC recenti; un solo commit.
+# L'orario pianificato resta come riserva se il Sentinel non parte.
+
+on:
+  workflow_dispatch:
+    inputs:
+      requested_by:
+        description: "Chi lo avvia (es. daily-sentinel)"
+        required: false
+        default: "manuale"
+  schedule:
+    - cron: "17 22 * * 1-5"
+
+permissions:
+  contents: write
+
+concurrency:
+  group: sentinel-data
+  cancel-in-progress: false
+
+jobs:
+  refresh:
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - run: pip install "requests>=2.32,<3"
+      - name: Prezzi
+        id: prices
+        continue-on-error: true
+        run: python src/watchlist_prices.py
+      - name: Campanelli EARLY WARNING
+        id: ew
+        continue-on-error: true
+        env:
+          SEC_CONTACT_EMAIL: ${{ secrets.SEC_CONTACT_EMAIL }}
+        run: python src/early_warning.py
+      - name: Filing SEC recenti
+        id: filings
+        continue-on-error: true
+        env:
+          SEC_CONTACT_EMAIL: ${{ secrets.SEC_CONTACT_EMAIL }}
+        run: python src/sec_filings_feed.py
+      - name: Esito per il Sentinel
+        env:
+          P: ${{ steps.prices.outcome }}
+          E: ${{ steps.ew.outcome }}
+          F: ${{ steps.filings.outcome }}
+          BY: ${{ inputs.requested_by }}
+        run: |
+          python - <<'PY'
+          import json, os, datetime as dt
+          out = {"finished_at_utc": dt.datetime.now(dt.timezone.utc).strftime("%Y-%m-%dT%H:%M:%SZ"),
+                 "run_id": os.environ["GITHUB_RUN_ID"], "requested_by": os.environ.get("BY") or "schedule",
+                 "prices": os.environ["P"], "early_warning": os.environ["E"], "sec_filings": os.environ["F"]}
+          open("data/current/sentinel_data_status.json", "w").write(json.dumps(out, indent=1) + "\n")
+          print(out)
+          PY
+      - name: Commit
+        run: |
+          git config user.name "investment-os-data-bridge[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add data/current/watchlist_prices.csv data/current/watchlist_history.csv \
+                  data/current/early_warning.csv data/current/early_warning_status.json \
+                  data/current/sec_filings_recent.csv data/current/sec_filings_status.json \
+                  data/current/sentinel_data_status.json 2>/dev/null || true
+          if git diff --cached --quiet; then echo "Nessuna modifica."; exit 0; fi
+          git commit -m "data: sentinel refresh $(date -u +'%Y-%m-%dT%H:%M:%SZ')"
+          for i in 1 2 3 4 5; do git pull --rebase -q && git push && break; sleep 5; done
