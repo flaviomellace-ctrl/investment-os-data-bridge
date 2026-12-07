@@ -1,0 +1,927 @@
+{
+ "checks": {
+  "frozen_run_reproduced_byte_identical": true,
+  "per_row_ios_mismatch_shadow_off_vs_engine": 0,
+  "shadow_off_equals_frozen_run": true
+ },
+ "discount_rate_changed_by_lease": [
+  "AZO",
+  "DG",
+  "DGX",
+  "FDX",
+  "MGM",
+  "MLM",
+  "MSI",
+  "ORLY",
+  "TMUS",
+  "TSCO"
+ ],
+ "focus": [
+  {
+   "bqs": 100.0,
+   "detail_frozen": {
+    "down": -2.2007,
+    "exp_ret": 0.2514,
+    "leverage_input": "NOT_APPLICABLE",
+    "leverage_status": "FROZEN",
+    "mos": 3.2676,
+    "owner_yield": 0.1714,
+    "parts": {
+     "asym": 20.0,
+     "bqs": 15.0,
+     "excess": 10.0,
+     "exp_ret": 30.0,
+     "mos": 25.0
+    },
+    "r": 0.105,
+    "up": 4.5479
+   },
+   "detail_shadow": {
+    "down": -2.2007,
+    "exp_ret": 0.2514,
+    "leverage_input": "NOT_APPLICABLE",
+    "leverage_status": "NOT_APPLICABLE_UNCHANGED",
+    "mos": 3.2676,
+    "owner_yield": 0.1714,
+    "parts": {
+     "asym": 19.506,
+     "bqs": 15.0,
+     "excess": 9.429,
+     "exp_ret": 28.514,
+     "mos": 24.549
+    },
+    "r": 0.105,
+    "up": 4.5479
+   },
+   "gate_mos": 0.175,
+   "gate_price": 72.25,
+   "ios_frozen": 100.0,
+   "ios_s1_only": 97.0,
+   "ios_s2_only": 100.0,
+   "ios_shadow": 97.0,
+   "lane_frozen": "V",
+   "lane_shadow": "V",
+   "lane_v_rank_frozen": 1,
+   "lane_v_rank_shadow": 1,
+   "lease_leverage": {
+    "status": "NOT_APPLICABLE_UNCHANGED",
+    "value": "NOT_APPLICABLE"
+   },
+   "module": "BANK",
+   "net_debt_to_ocf_frozen": "NOT_APPLICABLE",
+   "operating_lease_liabilities": null,
+   "price_data36": 66.54,
+   "queue_rank_frozen": 1,
+   "queue_rank_shadow": 1,
+   "saturated_frozen": true,
+   "ticker": "SYF"
+  },
+  {
+   "bqs": 90.2,
+   "detail_frozen": {
+    "down": -1.659,
+    "exp_ret": 0.1572,
+    "leverage_input": null,
+    "leverage_status": "FROZEN",
+    "mos": 2.5453,
+    "owner_yield": 0.0822,
+    "parts": {
+     "asym": 20.0,
+     "bqs": 13.53,
+     "excess": 8.104,
+     "exp_ret": 29.311,
+     "mos": 25.0
+    },
+    "r": 0.095,
+    "up": 3.6089
+   },
+   "detail_shadow": {
+    "down": -1.659,
+    "exp_ret": 0.1572,
+    "leverage_input": null,
+    "leverage_status": "INDETERMINATE_MISSING",
+    "mos": 2.5453,
+    "owner_yield": 0.0822,
+    "parts": {
+     "asym": 19.344,
+     "bqs": 13.53,
+     "excess": 7.986,
+     "exp_ret": 26.069,
+     "mos": 24.413
+    },
+    "r": 0.095,
+    "up": 3.6089
+   },
+   "gate_mos": 0.02,
+   "gate_price": 504.79,
+   "ios_frozen": 95.9,
+   "ios_s1_only": 91.3,
+   "ios_s2_only": 95.9,
+   "ios_shadow": 91.3,
+   "lane_frozen": "V",
+   "lane_shadow": "V",
+   "lane_v_rank_frozen": 6,
+   "lane_v_rank_shadow": 4,
+   "lease_leverage": {
+    "status": "INDETERMINATE_MISSING",
+    "value": null
+   },
+   "module": "ASSETMGR_EXCH",
+   "net_debt_to_ocf_frozen": null,
+   "operating_lease_liabilities": 276000000.0,
+   "price_data36": 499.03,
+   "queue_rank_frozen": 6,
+   "queue_rank_shadow": 4,
+   "saturated_frozen": false,
+   "ticker": "AMP"
+  },
+  {
+   "bqs": 63.3,
+   "detail_frozen": {
+    "down": -1.0898,
+    "exp_ret": 0.2631,
+    "leverage_input": null,
+    "leverage_status": "FROZEN",
+    "mos": 2.0361,
+    "owner_yield": 0.1618,
+    "parts": {
+     "asym": 20.0,
+     "bqs": 9.495,
+     "excess": 10.0,
+     "exp_ret": 30.0,
+     "mos": 25.0
+    },
+    "r": 0.1,
+    "up": 2.911
+   },
+   "detail_shadow": {
+    "down": -0.8852,
+    "exp_ret": 0.2631,
+    "leverage_input": 11.5585309906,
+    "leverage_status": "LOWER_BOUND_PLUS_LEASE_ABOVE_THRESHOLD",
+    "mos": 1.6659,
+    "owner_yield": 0.1618,
+    "parts": {
+     "asym": 18.841,
+     "bqs": 9.495,
+     "excess": 9.476,
+     "exp_ret": 28.621,
+     "mos": 24.072
+    },
+    "r": 0.11,
+    "up": 2.3679
+   },
+   "gate_mos": 0.05,
+   "gate_price": 32.77,
+   "ios_frozen": 94.5,
+   "ios_s1_only": 91.0,
+   "ios_s2_only": 94.5,
+   "ios_shadow": 90.5,
+   "lane_frozen": null,
+   "lane_shadow": "V",
+   "lane_v_rank_frozen": 9,
+   "lane_v_rank_shadow": 6,
+   "lease_leverage": {
+    "status": "LOWER_BOUND_PLUS_LEASE_ABOVE_THRESHOLD",
+    "value": 11.5585309906
+   },
+   "module": "GENERAL",
+   "net_debt_to_ocf_frozen": null,
+   "operating_lease_liabilities": 25068747000.0,
+   "price_data36": 33.475,
+   "queue_rank_frozen": null,
+   "queue_rank_shadow": 6,
+   "saturated_frozen": true,
+   "ticker": "MGM"
+  },
+  {
+   "bqs": 90.7,
+   "detail_frozen": {
+    "down": -0.3521,
+    "exp_ret": 0.2347,
+    "leverage_input": null,
+    "leverage_status": "FROZEN",
+    "mos": 0.9962,
+    "owner_yield": 0.0918,
+    "parts": {
+     "asym": 20.0,
+     "bqs": 13.605,
+     "excess": 10.0,
+     "exp_ret": 30.0,
+     "mos": 25.0
+    },
+    "r": 0.095,
+    "up": 1.6006
+   },
+   "detail_shadow": {
+    "down": -0.3521,
+    "exp_ret": 0.2347,
+    "leverage_input": null,
+    "leverage_status": "BELOW_THRESHOLD_BY_UPPER_BOUND",
+    "mos": 0.9962,
+    "owner_yield": 0.0918,
+    "parts": {
+     "asym": 17.796,
+     "bqs": 13.605,
+     "excess": 9.346,
+     "exp_ret": 28.329,
+     "mos": 23.338
+    },
+    "r": 0.095,
+    "up": 1.6006
+   },
+   "gate_mos": 0.18,
+   "gate_price": 276.65,
+   "ios_frozen": 98.6,
+   "ios_s1_only": 92.4,
+   "ios_s2_only": 98.6,
+   "ios_shadow": 92.4,
+   "lane_frozen": "V",
+   "lane_shadow": "V",
+   "lane_v_rank_frozen": 2,
+   "lane_v_rank_shadow": 3,
+   "lease_leverage": {
+    "status": "BELOW_THRESHOLD_BY_UPPER_BOUND",
+    "value": null
+   },
+   "module": "SOFTWARE",
+   "net_debt_to_ocf_frozen": null,
+   "operating_lease_liabilities": 752000000.0,
+   "price_data36": 272.61,
+   "queue_rank_frozen": 2,
+   "queue_rank_shadow": 3,
+   "saturated_frozen": true,
+   "ticker": "INTU"
+  },
+  {
+   "bqs": 79.3,
+   "detail_frozen": {
+    "down": -0.3992,
+    "exp_ret": 0.1956,
+    "leverage_input": 4.651765094,
+    "leverage_status": "FROZEN",
+    "mos": 1.0026,
+    "owner_yield": 0.1344,
+    "parts": {
+     "asym": 20.0,
+     "bqs": 11.895,
+     "excess": 10.0,
+     "exp_ret": 30.0,
+     "mos": 25.0
+    },
+    "r": 0.105,
+    "up": 1.5555
+   },
+   "detail_shadow": {
+    "down": -0.3992,
+    "exp_ret": 0.1956,
+    "leverage_input": 4.7776311448,
+    "leverage_status": "FROZEN_PLUS_LEASE",
+    "mos": 1.0026,
+    "owner_yield": 0.1344,
+    "parts": {
+     "asym": 17.672,
+     "bqs": 11.895,
+     "excess": 9.007,
+     "exp_ret": 27.645,
+     "mos": 23.351
+    },
+    "r": 0.105,
+    "up": 1.5555
+   },
+   "gate_mos": 0.16,
+   "gate_price": 54.01,
+   "ios_frozen": 96.9,
+   "ios_s1_only": 89.6,
+   "ios_s2_only": 96.9,
+   "ios_shadow": 89.6,
+   "lane_frozen": "V",
+   "lane_shadow": null,
+   "lane_v_rank_frozen": 4,
+   "lane_v_rank_shadow": 8,
+   "lease_leverage": {
+    "status": "FROZEN_PLUS_LEASE",
+    "value": 4.7776311448
+   },
+   "module": "SOFTWARE",
+   "net_debt_to_ocf_frozen": 4.651765094,
+   "operating_lease_liabilities": 763000000.0,
+   "price_data36": 55.12,
+   "queue_rank_frozen": 4,
+   "queue_rank_shadow": null,
+   "saturated_frozen": true,
+   "ticker": "FISV"
+  },
+  {
+   "bqs": 63.9,
+   "detail_frozen": {
+    "down": -0.9693,
+    "exp_ret": 0.2166,
+    "leverage_input": 5.8642159607,
+    "leverage_status": "FROZEN",
+    "mos": 1.3511,
+    "owner_yield": 0.2166,
+    "parts": {
+     "asym": 20.0,
+     "bqs": 9.585,
+     "excess": 10.0,
+     "exp_ret": 30.0,
+     "mos": 25.0
+    },
+    "r": 0.11,
+    "up": 1.9753
+   },
+   "detail_shadow": {
+    "down": -0.9693,
+    "exp_ret": 0.2166,
+    "leverage_input": 5.9539093114,
+    "leverage_status": "FROZEN_PLUS_LEASE",
+    "mos": 1.3511,
+    "owner_yield": 0.2166,
+    "parts": {
+     "asym": 18.47,
+     "bqs": 9.585,
+     "excess": 9.224,
+     "exp_ret": 28.071,
+     "mos": 23.829
+    },
+    "r": 0.11,
+    "up": 1.9753
+   },
+   "gate_mos": null,
+   "gate_price": null,
+   "ios_frozen": 94.6,
+   "ios_s1_only": 89.2,
+   "ios_s2_only": 94.6,
+   "ios_shadow": 89.2,
+   "lane_frozen": null,
+   "lane_shadow": null,
+   "lane_v_rank_frozen": 8,
+   "lane_v_rank_shadow": 9,
+   "lease_leverage": {
+    "status": "FROZEN_PLUS_LEASE",
+    "value": 5.9539093114
+   },
+   "module": "GENERAL",
+   "net_debt_to_ocf_frozen": 5.8642159607,
+   "operating_lease_liabilities": 1442000000.0,
+   "price_data36": 151.03,
+   "queue_rank_frozen": null,
+   "queue_rank_shadow": null,
+   "saturated_frozen": true,
+   "ticker": "CHTR"
+  }
+ ],
+ "gate_correlation": {
+  "gate_mos": {
+   "AMP": 0.02,
+   "FISV": 0.16,
+   "INTU": 0.18,
+   "MGM": 0.05,
+   "SYF": 0.175
+  },
+  "model_mos": {
+   "AMP": 2.5453,
+   "FISV": 1.0026,
+   "INTU": 0.9962,
+   "MGM": 2.0361,
+   "SYF": 3.2676
+  },
+  "n": 5,
+  "note": "5 osservazioni: indicativo, non validazione",
+  "spearman_gate_mos_vs_ios_frozen": 0.8,
+  "spearman_gate_mos_vs_ios_shadow": 0.5,
+  "spearman_gate_mos_vs_model_mos": -0.4
+ },
+ "inputs": {
+  "candidate_sha256": "7906a739dfcfa2c4c1a7051749d89bae52fb4b0bfd3db99c8d72c0da62d4f7e5",
+  "evidence_sha256": "f59493f80caf2937ad043d4cc3019dad57c61202a419e9044bb33f20a5e7ca81",
+  "frozen_run_sha256": "d8dd5215126bb41193b9d977a7024fc448548bb7fca089df2dd77e83240e436b",
+  "registry_sha256": "9428786994c547e739f7e4742f9c02ebcb392bc3706c3a81af7d787c0a16ba96"
+ },
+ "ios_changed_rows": 194,
+ "lease_leverage_status_counts_calculable": {
+  "BELOW_THRESHOLD_BY_UPPER_BOUND": 48,
+  "FROZEN_PLUS_LEASE": 31,
+  "INDETERMINATE_MISSING": 77,
+  "LEASE_MISSING_FROZEN_ABOVE_THRESHOLD_KEPT": 6,
+  "LEASE_MISSING_LEVERAGE_MISSING": 18,
+  "LOWER_BOUND_PLUS_LEASE_ABOVE_THRESHOLD": 10,
+  "NOT_APPLICABLE_UNCHANGED": 8,
+  "OCF_NOT_POSITIVE_UNCHANGED": 2
+ },
+ "monotonicity_plus10": {
+  "frozen_unchanged_at_plus10": 56,
+  "rows": 200,
+  "shadow_not_decreasing_at_plus10": 0
+ },
+ "production": false,
+ "promoted": false,
+ "queue_entries": [
+  "APTV",
+  "MGM"
+ ],
+ "queue_exits": [
+  "FISV",
+  "TROW"
+ ],
+ "queue_frozen": [
+  [
+   "SYF",
+   "V"
+  ],
+  [
+   "INTU",
+   "V"
+  ],
+  [
+   "ADBE",
+   "V"
+  ],
+  [
+   "FISV",
+   "V"
+  ],
+  [
+   "CMCSA",
+   "V"
+  ],
+  [
+   "AMP",
+   "V"
+  ],
+  [
+   "TROW",
+   "V"
+  ],
+  [
+   "NEM",
+   "I"
+  ],
+  [
+   "FIX",
+   "I"
+  ],
+  [
+   "ANET",
+   "I"
+  ]
+ ],
+ "queue_lane_changes": [],
+ "queue_shadow": [
+  [
+   "SYF",
+   "V"
+  ],
+  [
+   "CMCSA",
+   "V"
+  ],
+  [
+   "INTU",
+   "V"
+  ],
+  [
+   "AMP",
+   "V"
+  ],
+  [
+   "ADBE",
+   "V"
+  ],
+  [
+   "MGM",
+   "V"
+  ],
+  [
+   "APTV",
+   "V"
+  ],
+  [
+   "NEM",
+   "I"
+  ],
+  [
+   "FIX",
+   "I"
+  ],
+  [
+   "ANET",
+   "I"
+  ]
+ ],
+ "saturation": {
+  "calculable_rows": 200,
+  "rows_at_85_plus_015_bqs": 7
+ },
+ "schema": "ios_shadow_v0_1_compare_v1",
+ "sensitivity": [
+  {
+   "frozen": {
+    "0.73": 94.6,
+    "0.90": 94.6,
+    "1.00": 94.6,
+    "1.10": 94.6,
+    "1.27": 91.7
+   },
+   "frozen_strictly_decreasing": false,
+   "shadow": {
+    "0.73": 91.53,
+    "0.90": 90.2,
+    "1.00": 89.18,
+    "1.10": 87.9,
+    "1.27": 84.75
+   },
+   "shadow_strictly_decreasing": true,
+   "ticker": "CHTR"
+  },
+  {
+   "frozen": {
+    "0.73": 94.5,
+    "0.90": 94.5,
+    "1.00": 94.5,
+    "1.10": 94.5,
+    "1.27": 94.5
+   },
+   "frozen_strictly_decreasing": false,
+   "shadow": {
+    "0.73": 91.9,
+    "0.90": 91.07,
+    "1.00": 90.5,
+    "1.10": 89.86,
+    "1.27": 88.5
+   },
+   "shadow_strictly_decreasing": true,
+   "ticker": "MGM"
+  },
+  {
+   "frozen": {
+    "0.73": 98.6,
+    "0.90": 98.6,
+    "1.00": 98.6,
+    "1.10": 96.8,
+    "1.27": 91.8
+   },
+   "frozen_strictly_decreasing": false,
+   "shadow": {
+    "0.73": 94.84,
+    "0.90": 93.49,
+    "1.00": 92.41,
+    "1.10": 90.95,
+    "1.27": 86.5
+   },
+   "shadow_strictly_decreasing": true,
+   "ticker": "INTU"
+  },
+  {
+   "frozen": {
+    "0.73": 96.9,
+    "0.90": 96.9,
+    "1.00": 96.9,
+    "1.10": 94.5,
+    "1.27": 88.7
+   },
+   "frozen_strictly_decreasing": false,
+   "shadow": {
+    "0.73": 92.79,
+    "0.90": 91.0,
+    "1.00": 89.57,
+    "1.10": 87.64,
+    "1.27": 82.14
+   },
+   "shadow_strictly_decreasing": true,
+   "ticker": "FISV"
+  }
+ ],
+ "shadow_version": "IOS-SHADOW-0.1",
+ "top10_lane_v_frozen": [
+  "SYF",
+  "INTU",
+  "ADBE",
+  "FISV",
+  "CMCSA",
+  "AMP",
+  "TROW",
+  "CHTR",
+  "MGM",
+  "APTV"
+ ],
+ "top10_lane_v_shadow": [
+  "SYF",
+  "CMCSA",
+  "INTU",
+  "AMP",
+  "ADBE",
+  "MGM",
+  "APTV",
+  "FISV",
+  "CHTR",
+  "TROW"
+ ],
+ "top20_frozen": [
+  [
+   "SYF",
+   100.0,
+   100.0
+  ],
+  [
+   "INTU",
+   98.6,
+   90.7
+  ],
+  [
+   "ADBE",
+   98.3,
+   89.7
+  ],
+  [
+   "FISV",
+   96.9,
+   79.3
+  ],
+  [
+   "CMCSA",
+   96.4,
+   76.2
+  ],
+  [
+   "AMP",
+   95.9,
+   90.2
+  ],
+  [
+   "TROW",
+   94.7,
+   70.7
+  ],
+  [
+   "CHTR",
+   94.6,
+   63.9
+  ],
+  [
+   "MGM",
+   94.5,
+   63.3
+  ],
+  [
+   "APTV",
+   94.2,
+   61.4
+  ],
+  [
+   "BKNG",
+   93.9,
+   87.8
+  ],
+  [
+   "LULU",
+   92.9,
+   83.8
+  ],
+  [
+   "EXPE",
+   91.7,
+   77.8
+  ],
+  [
+   "RJF",
+   90.5,
+   83.7
+  ],
+  [
+   "PYPL",
+   90.4,
+   81.8
+  ],
+  [
+   "DVA",
+   89.7,
+   70.6
+  ],
+  [
+   "CRM",
+   86.7,
+   85.2
+  ],
+  [
+   "UHS",
+   82.2,
+   79.2
+  ],
+  [
+   "SCHW",
+   81.8,
+   85.0
+  ],
+  [
+   "AXP",
+   77.5,
+   75.4
+  ]
+ ],
+ "top20_s1_only": [
+  [
+   "SYF",
+   97.0,
+   100.0
+  ],
+  [
+   "CMCSA",
+   92.7,
+   76.2
+  ],
+  [
+   "INTU",
+   92.4,
+   90.7
+  ],
+  [
+   "AMP",
+   91.3,
+   90.2
+  ],
+  [
+   "MGM",
+   91.0,
+   63.3
+  ],
+  [
+   "ADBE",
+   90.8,
+   89.7
+  ],
+  [
+   "APTV",
+   90.0,
+   61.4
+  ],
+  [
+   "FISV",
+   89.6,
+   79.3
+  ],
+  [
+   "CHTR",
+   89.2,
+   63.9
+  ],
+  [
+   "TROW",
+   89.0,
+   70.7
+  ],
+  [
+   "BKNG",
+   88.7,
+   87.8
+  ],
+  [
+   "LULU",
+   86.5,
+   83.8
+  ],
+  [
+   "RJF",
+   85.2,
+   83.7
+  ],
+  [
+   "EXPE",
+   85.1,
+   77.8
+  ],
+  [
+   "PYPL",
+   83.8,
+   81.8
+  ],
+  [
+   "DVA",
+   83.1,
+   70.6
+  ],
+  [
+   "CRM",
+   81.7,
+   85.2
+  ],
+  [
+   "SCHW",
+   79.0,
+   85.0
+  ],
+  [
+   "UHS",
+   77.9,
+   79.2
+  ],
+  [
+   "AXP",
+   75.3,
+   75.4
+  ]
+ ],
+ "top20_shadow": [
+  [
+   "SYF",
+   97.0,
+   100.0
+  ],
+  [
+   "CMCSA",
+   92.7,
+   76.2
+  ],
+  [
+   "INTU",
+   92.4,
+   90.7
+  ],
+  [
+   "AMP",
+   91.3,
+   90.2
+  ],
+  [
+   "ADBE",
+   90.8,
+   89.7
+  ],
+  [
+   "MGM",
+   90.5,
+   63.3
+  ],
+  [
+   "APTV",
+   90.0,
+   61.4
+  ],
+  [
+   "FISV",
+   89.6,
+   79.3
+  ],
+  [
+   "CHTR",
+   89.2,
+   63.9
+  ],
+  [
+   "TROW",
+   89.0,
+   70.7
+  ],
+  [
+   "BKNG",
+   88.7,
+   87.8
+  ],
+  [
+   "LULU",
+   86.5,
+   83.8
+  ],
+  [
+   "RJF",
+   85.2,
+   83.7
+  ],
+  [
+   "EXPE",
+   85.1,
+   77.8
+  ],
+  [
+   "PYPL",
+   83.8,
+   81.8
+  ],
+  [
+   "DVA",
+   83.1,
+   70.6
+  ],
+  [
+   "CRM",
+   81.7,
+   85.2
+  ],
+  [
+   "SCHW",
+   79.0,
+   85.0
+  ],
+  [
+   "UHS",
+   77.9,
+   79.2
+  ],
+  [
+   "AXP",
+   75.3,
+   75.4
+  ]
+ ]
+}
