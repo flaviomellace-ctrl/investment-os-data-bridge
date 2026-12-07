@@ -18,8 +18,10 @@ NYSE_HOLIDAYS = {
     "2027-07-05", "2027-09-06", "2027-11-25", "2027-12-24",
 }
 COVERED_YEARS = {2026, 2027}
-# Chiusura USA 16:00 New York = 21:00 UTC (inverno) / 20:00 UTC (estate); margine per la pubblicazione del dato.
-DATA_READY_UTC_HOUR = 22
+# La chiusura della seduta D compare nello storico pubblico Nasdaq tra le 23:10 e le 02:50 UTC circa
+# (osservato nei commit del 01-07/12/2026). Si considera pronta da D+1 alle 03:00 UTC = D + 27 ore.
+# Prima di allora la chiusura del giorno si legge solo da FMP (fonte singola).
+DATA_READY_HOURS_AFTER_MIDNIGHT = 27
 
 
 def is_session(d: dt.date) -> bool:
@@ -33,9 +35,7 @@ def covered(d: dt.date) -> bool:
 def last_closed_session(now: dt.datetime) -> dt.date:
     """Ultima seduta NYSE il cui dato di chiusura dovrebbe essere disponibile a `now` (UTC)."""
     now = now.astimezone(dt.timezone.utc)
-    d = now.date()
-    if now.hour < DATA_READY_UTC_HOUR:
-        d -= dt.timedelta(days=1)
+    d = (now - dt.timedelta(hours=DATA_READY_HOURS_AFTER_MIDNIGHT)).date()
     while not is_session(d):
         d -= dt.timedelta(days=1)
     return d

@@ -16,12 +16,13 @@ U = dt.timezone.utc
 
 
 def test_last_closed_session_monday_evening_before_data_ready():
-    # Lunedì 07/12/2026 21:30 UTC: il dato di lunedì non è ancora considerato pronto -> venerdì 04/12
-    assert mc.last_closed_session(dt.datetime(2026, 12, 7, 21, 30, tzinfo=U)) == dt.date(2026, 12, 4)
+    # Lunedì 07/12/2026 22:52 UTC: lo storico Nasdaq ha ancora venerdì 04/12 (osservato) -> attesa 04/12
+    assert mc.last_closed_session(dt.datetime(2026, 12, 7, 22, 52, tzinfo=U)) == dt.date(2026, 12, 4)
 
 
 def test_last_closed_session_after_data_ready():
-    assert mc.last_closed_session(dt.datetime(2026, 12, 7, 22, 30, tzinfo=U)) == dt.date(2026, 12, 7)
+    assert mc.last_closed_session(dt.datetime(2026, 12, 8, 2, 59, tzinfo=U)) == dt.date(2026, 12, 4)
+    assert mc.last_closed_session(dt.datetime(2026, 12, 8, 3, 0, tzinfo=U)) == dt.date(2026, 12, 7)
 
 
 def test_weekend_and_holidays():
