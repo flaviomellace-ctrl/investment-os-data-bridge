@@ -465,7 +465,7 @@ COO,COOPER COS INC/THE,-,711404.0,20251031.0,20251205.0,100.0,100.0,PRESENT,OK,T
 CSGP,COSTAR GROUP INC,-,1057352.0,20251231.0,20260226.0,100.0,100.0,PRESENT,OK,True,True,True,True,True,True,False,True,True,True,False,True,False,True,True,True
 MKC,MCCORMICK + CO NON VTG SHRS,-,63754.0,20251130.0,20260122.0,100.0,100.0,PRESENT,OK,True,True,True,True,True,True,True,True,True,True,True,True,True,True,True,True
 DPZ,DOMINO S PIZZA INC,-,1286681.0,20251231.0,20260223.0,100.0,100.0,PRESENT,OK,True,True,True,True,True,True,True,True,True,True,True,True,True,True,True,True
-TECH,BIO TECHNE CORP,-,842023.0,20260630.0,20260824.0,100.0,100.0,PRESENT,OK,True,True,True,True,True,True,True,True,True,True,True,True,True,True,True,True
+TECH,BIO TECHNE CORP,-,842023.0,20260630.0,20260824.0,100.0,100.0,PRESENT,OK,True,True,True,True,True,True,True,True,True,True,True,True,True,False,False,False
 HII,HUNTINGTON INGALLS INDUSTRIE,-,1501585.0,20251231.0,20260205.0,100.0,100.0,PRESENT,OK,True,True,True,True,True,True,True,True,True,False,True,False,True,True,True,True
 ROL,ROLLINS INC,-,84839.0,20251231.0,20260212.0,100.0,100.0,PRESENT,OK,True,True,True,True,True,True,True,True,True,True,True,True,True,True,True,True
 PNR,PENTAIR PLC,-,77360.0,20251231.0,20260224.0,100.0,100.0,PRESENT,OK,True,True,True,True,True,True,True,True,True,True,True,True,True,True,True,True
@@ -474,7 +474,7 @@ FDS,FACTSET RESEARCH SYSTEMS INC,-,1013237.0,20250831.0,20251022.0,100.0,100.0,P
 LII,LENNOX INTERNATIONAL INC,-,1069202.0,20251231.0,20260217.0,100.0,100.0,PRESENT,OK,True,True,True,True,True,True,True,True,True,True,True,True,True,True,True,True
 IT,GARTNER INC,-,749251.0,20251231.0,20260212.0,100.0,87.5,PRESENT,OK,True,True,False,True,True,True,True,False,False,True,False,True,False,True,True,True
 TKO,TKO GROUP HOLDINGS INC,-,1973266.0,20251231.0,20260225.0,100.0,87.5,PRESENT,OK,False,False,False,False,True,False,False,False,False,True,True,True,True,True,True,True
-AES,AES CORP,-,874761.0,20251231.0,20260302.0,100.0,87.5,PRESENT,OK,True,False,True,True,True,True,False,False,False,False,True,False,True,True,True,True
+AES,AES CORP,-,874761.0,20251231.0,20260302.0,100.0,87.5,PRESENT,OK,True,False,True,True,True,True,False,False,False,False,True,False,True,False,False,False
 DECK,DECKERS OUTDOOR CORP,-,910521.0,20260331.0,20260522.0,100.0,87.5,PRESENT,OK,True,True,True,True,True,True,True,True,True,True,False,True,False,True,True,True
 ALGN,ALIGN TECHNOLOGY INC,-,1097149.0,20251231.0,20260227.0,100.0,87.5,PRESENT,OK,True,True,True,True,True,True,True,True,True,True,False,True,False,True,True,True
 UDR,UDR INC,-,74208.0,20251231.0,20260217.0,100.0,87.5,PRESENT,OK,True,True,False,True,True,True,True,False,False,True,True,True,True,True,True,True

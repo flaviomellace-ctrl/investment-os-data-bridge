@@ -1,6 +1,6 @@
 {
   "schema_version": "1.3",
-  "updated_at_utc": "2026-11-30T16:53:26+00:00",
+  "updated_at_utc": "2026-12-07T16:58:17+00:00",
   "mode": "auto",
   "fundamentals_rebuilt_this_run": false,
   "state_street": {
@@ -12,22 +12,22 @@
     "source": "State Street SPY daily holdings",
     "product_url": "https://www.ssga.com/us/en/intermediary/etfs/state-street-spdr-sp-500-etf-trust-spy",
     "download_url": "https://www.ssga.com/library-content/products/fund-data/etfs/us/holdings-daily-us-en-spy.xlsx",
-    "downloaded_at": "2026-11-30T16:53:25+00:00",
-    "sha256": "95423fed1bebb9f14330d5dbb80bc04c8a72ad21b896120bbb783a67badbf7b5",
-    "bytes": 54533
+    "downloaded_at": "2026-12-07T16:58:16+00:00",
+    "sha256": "41799529d3ff296c29c6c66e2d9337f2ff8b86cc28f76a973bee789ee5261d70",
+    "bytes": 54521
   },
   "sec_ticker_map": {
     "source": "SEC company_tickers.json",
     "url": "https://www.sec.gov/files/company_tickers.json",
-    "downloaded_at": "2026-11-30T16:53:25+00:00",
-    "sha256": "e7c4b10f0d1e52e297fa568f45895ae795136bc5424d109a7bd2a5ac775dae9b",
-    "rows": 10358
+    "downloaded_at": "2026-12-07T16:58:16+00:00",
+    "sha256": "28df77f049ca1dc84b6d2d90cc7e3de9475d5429965ba9804f1c860bbd2cc1cc",
+    "rows": 10341
   },
   "sec": {
     "index": {
       "source": "SEC Financial Statement Data Sets index",
       "url": "https://www.sec.gov/data-research/sec-markets-data/financial-statement-data-sets",
-      "downloaded_at": "2026-11-30T16:53:26+00:00",
+      "downloaded_at": "2026-12-07T16:58:17+00:00",
       "latest_available": "2026Q3",
       "quarters_found": 71
     },
@@ -74,27 +74,27 @@
   "archive_created": null,
   "outputs": {
     "sp500_universe.csv": {
-      "sha256": "fdc1747a115f51b4b2a71f3d37061c632136d292c2eb16360d4bb08725539bc0",
-      "bytes": 44882
+      "sha256": "22e5d448a825176077e63e3edf52f6c2f7070ce68d1fb55a492ccb5f885f560b",
+      "bytes": 44903
     },
     "sp500_fundamentals.csv": {
-      "sha256": "b44e51f26759ad4065d85d930d2cfcabc00d6c6b06a4ae2facf6d3fae3e9cb6c",
-      "bytes": 1579458
+      "sha256": "420b3f43a60843bbd6d038ef8c6bf28abe2d0cabde91c97232f27268bf917d44",
+      "bytes": 1573549
     },
     "sp500_coverage.csv": {
-      "sha256": "a12f42b5f65bb73813d54539d1263a68231cea8cb46d5434f32ab624a8f7da59",
-      "bytes": 82842
+      "sha256": "e8d9c5acd8704ae7c6fc253dd4387862654a82e03a7af500f8b81ce77fb2a14f",
+      "bytes": 82848
     },
     "claude_sources.md": {
       "sha256": "2789aca4cdb4e925a054c7bc28ee950155354061ff68e11783808e0382dea81d",
       "bytes": 1116
     },
     "status.md": {
-      "sha256": "65e2b9279e09b467f75c083b8a84fd9977318441ff3bf7321f03c342988d92e6",
+      "sha256": "eef6191c240bc54ef936ab53fa2b0558c2030391fb3c256ea56eecb214e825a4",
       "bytes": 2512
     },
     "br03_regression.json": {
-      "sha256": "0ad3bd79788352acdef6d2adebf905893796f70bb45a8eb1685cd8185f540800",
+      "sha256": "abf5692ce34549e7d6faa641373e7a8dd369073f64edf3773d87c031c569d219",
       "bytes": 2032
     }
   },
@@ -106,7 +106,7 @@
   ],
   "br01_br02_enrichment": {
     "schema": "br01_br02_v1.2",
-    "updated_at_utc": "2026-11-30T17:01:50+00:00",
+    "updated_at_utc": "2026-12-07T17:06:30+00:00",
     "latest_available_quarter": "2026Q3",
     "quarters_used": [
       "2022Q4",
@@ -130,7 +130,7 @@
     "sec_index": {
       "source": "SEC Financial Statement Data Sets index",
       "url": "https://www.sec.gov/data-research/sec-markets-data/financial-statement-data-sets",
-      "downloaded_at": "2026-11-30T16:53:27+00:00",
+      "downloaded_at": "2026-12-07T16:58:18+00:00",
       "latest_available": "2026Q3",
       "quarters_found": 71
     },
@@ -253,7 +253,7 @@
   },
   "br03_capital_return": {
     "schema": "br03_capital_return_v1.1",
-    "updated_at_utc": "2026-11-30T17:04:40+00:00",
+    "updated_at_utc": "2026-12-07T17:08:41+00:00",
     "latest_available_quarter": "2026Q3",
     "quarters_used": [
       "2022Q4",
@@ -276,7 +276,7 @@
     "sec_index": {
       "source": "SEC Financial Statement Data Sets index",
       "url": "https://www.sec.gov/data-research/sec-markets-data/financial-statement-data-sets",
-      "downloaded_at": "2026-11-30T17:01:52+00:00",
+      "downloaded_at": "2026-12-07T17:06:31+00:00",
       "latest_available": "2026Q3",
       "quarters_found": 71
     },
@@ -454,22 +454,22 @@
   },
   "br05_market_enrichment": {
     "schema": "br05_market_v2.0",
-    "updated_at_utc": "2026-11-30T17:04:46+00:00",
-    "coverage_price_and_market_cap_pct": 99.6,
+    "updated_at_utc": "2026-12-07T17:08:46+00:00",
+    "coverage_price_and_market_cap_pct": 99.2,
     "primary_source": "NASDAQ_PUBLIC_SCREENER",
     "primary_endpoint": "https://api.nasdaq.com/api/screener/stocks",
     "nasdaq": {
       "http_status": 200,
-      "rows_returned": 7372,
-      "retrieved_at_utc": "2026-11-30T17:04:41+00:00"
+      "rows_returned": 7330,
+      "retrieved_at_utc": "2026-12-07T17:08:41+00:00"
     },
     "fallback_source": "FMP_STABLE_QUOTE_SINGLE",
     "fallback_endpoint": "https://financialmodelingprep.com/stable/quote",
     "fallback": {
-      "requested": 2,
+      "requested": 4,
       "completed": 0,
       "http_statuses": {
-        "402": 2
+        "402": 4
       }
     },
     "rules": [
