@@ -1,8 +1,8 @@
 {
- "fetched_at_utc": "2026-12-04T06:21:59Z",
+ "fetched_at_utc": "2026-12-07T06:24:06Z",
  "source": "Yahoo Finance chart API (adjclose dove disponibile)",
- "present": 93,
- "total": 94,
+ "present": 95,
+ "total": 96,
  "status": {
   "AMP.MI": "PRESENT",
   "FTSEMIB.MI": "PRESENT",
@@ -96,6 +96,8 @@
   "NEM": "PRESENT",
   "FIX": "PRESENT",
   "ANET": "PRESENT",
+  "INTU": "PRESENT",
+  "FISV": "PRESENT",
   "JNJ": "PRESENT",
   "TMO": "PRESENT"
  }

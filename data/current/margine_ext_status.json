@@ -1,7 +1,7 @@
 {
- "fetched_at_utc": "2026-12-04T06:24:58Z",
- "present": 1108,
- "total": 1118,
+ "fetched_at_utc": "2026-12-07T06:27:21Z",
+ "present": 1106,
+ "total": 1116,
  "status": {
   "AVGO": "PRESENT",
   "GOOG": "PRESENT",
@@ -117,7 +117,6 @@
   "PNC": "PRESENT",
   "HWM": "PRESENT",
   "MSI": "PRESENT",
-  "INTU": "PRESENT",
   "ELV": "PRESENT",
   "AMT": "PRESENT",
   "GLW": "PRESENT",
@@ -288,7 +287,6 @@
   "MTB": "PRESENT",
   "ILMN": "PRESENT",
   "DXCM": "PRESENT",
-  "FISV": "PRESENT",
   "LH": "PRESENT",
   "HBAN": "PRESENT",
   "DG": "PRESENT",
