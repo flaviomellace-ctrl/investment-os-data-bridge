@@ -5,6 +5,8 @@ on:
   schedule:
     # Ogni mattina alle 07:47 Roma: se un dato è vecchio apre una segnalazione (GitHub la notifica via email al proprietario).
     - cron: "47 6 * * *"
+    # 07/12/2026: seconda corsa di riserva, gli orari pianificati di GitHub possono saltare o ritardare molte ore.
+    - cron: "23 13 * * *"
 
 permissions:
   contents: read

@@ -6,6 +6,9 @@ import json
 import sys
 from pathlib import Path
 
+sys.path.insert(0, str(Path(__file__).resolve().parent))
+from market_calendar import covered, last_closed_session, sessions_between  # noqa: E402
+
 ROOT = Path(__file__).resolve().parents[1]
 CUR = ROOT / "data" / "current"
 NOW = dt.datetime.now(dt.timezone.utc)
@@ -55,12 +58,43 @@ def fundamentals():
     return ts, ""
 
 
+def price_session():
+    """07/12/2026: i prezzi devono essere dell'ultima seduta NYSE chiusa, non solo 'recenti'."""
+    rows = list(csv.DictReader(open(CUR / "watchlist_prices.csv")))
+    exp = last_closed_session(NOW)
+    dates = [r["date"] for r in rows if r["status"] == "PRESENT" and r["date"]]
+    if not covered(NOW.date()):
+        problems.append(f"Calendario NYSE: anno {NOW.year} non coperto in src/market_calendar.py, da aggiornare")
+    if not dates:
+        problems.append("Prezzi lista d'attesa: nessuna chiusura PRESENT")
+        return
+    latest = dt.date.fromisoformat(max(dates))
+    old = sorted({r["ticker"] for r in rows if r["status"] == "PRESENT" and r["date"] < exp.isoformat()})
+    lag = sessions_between(latest, exp)
+    msg = f"Seduta dei prezzi: ultima {latest}, attesa {exp}"
+    if lag > 0:
+        problems.append(f"{msg} ({lag} sedute indietro)")
+    elif old:
+        problems.append(f"{msg}; titoli fermi a una seduta precedente: {','.join(old)}")
+    else:
+        ok.append(msg)
+
+
+def filings():
+    d = json.load(open(CUR / "sec_filings_status.json"))
+    miss = d.get("missing") or []
+    return d["fetched_at_utc"], f"{d['n_filings']} filing su {d['n_tickers']} titoli" + (
+        f", mancanti: {','.join(miss)}" if miss else "")
+
+
 weekend = NOW.weekday() >= 5
 slack = 2 if not weekend else 3
 check("Prezzi lista d'attesa", prices, slack + 0.5)
 check("Dati Il Margine", margine, slack + 0.5)
 check("Campanelli EARLY WARNING", warning, slack + 0.5)
 check("Archivio stime", estimates, slack + 1)
+check("Filing SEC recenti", filings, slack + 0.5)
+price_session()
 check("Fondamentali S&P 500 (settimanale)", fundamentals, 8)
 
 report = ["# Salute dei dati automatici", f"Controllo: {NOW.strftime('%Y-%m-%d %H:%M UTC')}", ""]
