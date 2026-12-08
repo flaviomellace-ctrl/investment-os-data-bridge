@@ -1,7 +1,7 @@
 {
- "finished_at_utc": "2026-12-07T22:52:34Z",
- "run_id": "47938280350",
- "requested_by": "prova-installazione",
+ "finished_at_utc": "2026-12-08T09:09:45Z",
+ "run_id": "48026181265",
+ "requested_by": "decision-gate",
  "prices": "success",
  "early_warning": "success",
  "sec_filings": "success"
