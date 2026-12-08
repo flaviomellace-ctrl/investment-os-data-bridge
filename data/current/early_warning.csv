@@ -8,7 +8,7 @@ MGM,VERDE,,2026-09-30,-0.9,2.6,,28.9,,,,27,51740827,1381660,0,,,,,,RevenueFromCo
 TROW,VERDE,,2026-09-30,5.9,6.9,19.7,7.7,-5.2,5.1,"2026-11-10:8.01,9.01",10,0,0,0,11/13/2026,29067292,15.2,14.0,,RevenueFromContractWithCustomerExcludingAssessedTax/OperatingIncomeLoss/NetIncomeLoss,PRESENT,1113169
 NEM,VERDE,,2026-09-30,15.2,23.7,,,35.1,28.6,,8,0,0,2920860,,,,,,RevenueFromContractWithCustomerExcludingAssessedTax/-/NetIncomeLoss,PRESENT,1164727
 FIX,VERDE,,2026-09-30,53.7,,64.8,,67.7,94.8,"2026-11-17:8.01,9.01",3,0,1407470,0,,,,,,Revenues/OperatingIncomeLoss/NetIncomeLoss,PRESENT,1035983
-ANET,VERDE,,2026-09-30,58.5,40.7,67.9,43.8,82.9,41.6,,37,0,492213,506173344,,,,,,RevenueFromContractWithCustomerExcludingAssessedTax/OperatingIncomeLoss/NetIncomeLoss,PRESENT,1596532
+ANET,VERDE,,2026-09-30,58.5,40.7,67.9,43.8,82.9,41.6,,40,0,492213,832878942,,,,,,RevenueFromContractWithCustomerExcludingAssessedTax/OperatingIncomeLoss/NetIncomeLoss,PRESENT,1596532
 INTU,VERDE,,2026-10-31,12.1,12.8,62.5,19.9,55.8,16.9,"2026-11-19:1.01,8.01,9.01 ; 2026-11-19:8.01 ; 2026-11-19:2.02,8.01,9.01",18,0,0,122636,11/13/2026,8356364,3.1,4.3,,Revenues/OperatingIncomeLoss/NetIncomeLoss,PRESENT,896878
 FISV,GIALLO,TRIM_DETERIORO,2026-09-30,-1.3,,-482.6,-136.6,-850.1,-209.0,,14,0,0,0,11/13/2026,24477162,2.4,-13.6,,RevenueFromContractWithCustomerExcludingAssessedTax/OperatingIncomeLoss/NetIncomeLoss,PRESENT,798354
 KO,GIALLO,8K_ATTENZIONE INSIDER_VENDITE,2026-10-02,7.4,7.1,12.1,4.8,8.5,12.3,"2026-11-23:5.02,9.01",6,0,16480959,9133741,,,,,,Revenues/OperatingIncomeLoss/NetIncomeLoss,PRESENT,21344
