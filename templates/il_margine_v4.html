@@ -2,6 +2,7 @@
 <title>Il Margine</title>
 <meta name="claude:search" content="La newsletter Il Margine sui mercati finanziari, in italiano. Un approfondimento a sei domande, notizie con il loro perché, uno strumento interattivo su tassi e multipli, mappa di Piazza Affari, agenda, metodo e iscrizione gratuita. Testata blu notte con il segno giallo del margine.">
 <meta name="claude:viewport-fit-sides" content="cover">
+<meta name="referrer" content="strict-origin-when-cross-origin">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,500;12..96,700;12..96,800&family=Source+Serif+4:ital,opsz,wght@0,8..60,400;0,8..60,600;1,8..60,400&family=IBM+Plex+Mono:wght@400;500;600&display=swap">
 <style>
@@ -250,6 +251,44 @@ tbody tr.row:hover td{background:var(--accent-soft)}
 .disc p{margin:0;max-width:92ch}
 
 
+
+/* v4.1: Strategia Indipendente in testa (indicazione del cofondatore, 12/12/2026) */
+.strat{background:var(--mark);color:var(--on-mark);padding-block:26px 24px}
+.strat .in{display:grid;grid-template-columns:minmax(0,.9fr) minmax(0,1.6fr);gap:18px 40px;align-items:center}
+.strat .kicker{color:var(--on-mark);opacity:.8;margin:0}
+.strat h2{font-family:var(--f-display);font-weight:800;font-size:clamp(22px,2.8vw,30px);line-height:1.1;letter-spacing:-.02em;margin:6px 0 8px;color:var(--on-mark)}
+.strat .sn{margin:0;font-size:15px;line-height:1.45;color:var(--on-mark)}
+.srows{display:grid;gap:9px}
+.srow{display:grid;grid-template-columns:minmax(0,9.5em) minmax(0,1fr) auto;gap:12px;align-items:center;font-family:var(--f-display);font-size:14.5px}
+.srow .t{position:relative;height:14px;border-radius:7px;background:rgba(11,18,48,.14);overflow:hidden}
+.srow .f{position:absolute;top:0;bottom:0;border-radius:7px;background:rgba(11,18,48,.55)}
+.srow .f.neg{background:#b3261e}
+.srow b{font-family:var(--f-data);font-weight:600;font-variant-numeric:tabular-nums;white-space:nowrap;min-width:5.2em;text-align:right}
+.srow small{display:block;font-family:var(--f-data);font-size:11px;font-weight:400;opacity:.75}
+.srow.me{font-weight:800;font-size:16px}
+.srow.me .t{height:20px;border-radius:10px;background:rgba(11,18,48,.2)}
+.srow.me .f{background:var(--night)}
+.srow .wait{font-family:var(--f-display);font-size:13.5px;font-weight:600;line-height:1.3}
+.strat .sf{grid-column:1/-1;margin:2px 0 0;font-size:12.5px;line-height:1.4;color:var(--on-mark);opacity:.85}
+@media (max-width:760px){.strat .in{grid-template-columns:minmax(0,1fr)}.srow{grid-template-columns:minmax(0,7.2em) minmax(0,1fr) auto;font-size:13.5px}}
+
+/* v4.1: Capire, la calcolatrice dell'interesse composto */
+.cc-out{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px}
+.cc-out div{background:var(--paper);border-radius:12px;padding:14px 16px;min-width:0}
+.cc-out i{display:block;font-style:normal;font-family:var(--f-display);font-size:13px;color:var(--ink-2);line-height:1.3}
+.cc-out b{display:block;font-family:var(--f-data);font-size:clamp(20px,3vw,28px);font-weight:600;margin-top:4px;font-variant-numeric:tabular-nums;overflow-wrap:anywhere}
+.cc-fig{position:relative;height:220px}
+.cc-fig svg{position:absolute;inset:0;width:100%;height:100%}
+.cc-fig text{font-family:var(--f-data);font-size:11px;fill:var(--ink-2)}
+.cc-leg{display:flex;flex-wrap:wrap;gap:6px 18px;font-family:var(--f-display);font-size:13px;color:var(--ink-2)}
+.cc-leg span::before{content:"";display:inline-block;width:12px;height:12px;border-radius:3px;margin-right:6px;vertical-align:-1px;background:var(--c)}
+.cc-chk{display:flex;gap:10px;align-items:center;font-family:var(--f-display);font-size:14px;color:var(--ink-2)}
+.cc-chk input{width:20px;height:20px;accent-color:var(--accent)}
+.concept{border-top:1px solid var(--rule);margin-top:34px;padding-top:26px}
+.concept h3{font-family:var(--f-display);font-size:clamp(20px,2.4vw,24px);font-weight:800;letter-spacing:-.01em;line-height:1.15;margin:4px 0 12px}
+.concept .kk{font-family:var(--f-data);font-size:11.5px;letter-spacing:.14em;text-transform:uppercase;color:var(--accent);margin:0}
+@media (max-width:560px){.cc-out{grid-template-columns:minmax(0,1fr)}}
+
 /* v4: formato del 12/12/2026 */
 .skip{position:absolute;left:-999px;top:8px;z-index:20;background:var(--mark);color:var(--on-mark);padding:8px 12px;border-radius:8px;font-family:var(--f-display);font-weight:700}
 .skip:focus{left:12px}
@@ -351,13 +390,13 @@ table.mini th,table.mini td{white-space:normal}
   <p class="motto-t">Lo spazio tra il prezzo e il valore.</p>
   <div class="motto-g" aria-hidden="true"><b>prezzo</b><span><i>il margine</i></span><b>valore</b></div>
 </div>
-        <p class="tag">I mercati spiegati, non solo raccontati. Il lunedì e il giovedì, prima che apra Piazza Affari. Gratis.</p>
+        <p class="tag">I mercati spiegati, non solo raccontati. Ogni sabato, a Borse chiuse. Gratis.</p>
       </div>
       <div class="issue"><b>N. 7</b><br>Giovedì 10 dicembre 2026<br>Mercati alla chiusura del 9/12</div>
     </header>
     <div class="hero">
       <div>
-        <p class="kicker">Il punto di metà settimana</p>
+        <p class="kicker">La settimana dei mercati</p>
         <h2>Nvidia fa da garante ai suoi clienti, mentre la Fed alza i tassi</h2>
         <p class="lead">Nella relazione trimestrale Nvidia ha scritto che, se alcuni clienti non trovano i soldi, comprerà lei la capacità di calcolo che le hanno ordinato. Lo stesso giorno la Federal Reserve ha alzato i tassi e ha fatto capire che non ha finito. Il denaro costa di più proprio dove la corsa all'intelligenza artificiale ne chiede di più.</p>
         <p class="learn">In questo numero capirai</p>
@@ -374,8 +413,19 @@ table.mini th,table.mini td{white-space:normal}
   </div></div>
 </div>
 
+
+<section class="strat gut" id="strategia" aria-labelledby="st-t"><div class="in">
+  <div>
+    <p class="kicker">Strategia Indipendente</p>
+    <h2 id="st-t">Il nostro portafoglio contro i grandi indici</h2>
+    <p class="sn" id="st-sn">Rendimento in euro dall'inizio del 2026.</p>
+  </div>
+  <div class="srows" id="st-rows" role="table" aria-label="Rendimenti a confronto"></div>
+  <p class="sf" id="st-foot"></p>
+</div></section>
+
 <nav class="toc gut" aria-label="Sezioni"><div class="in">
-  <a href="#punto">Il punto</a><a href="#notizie">Le notizie</a><a href="#capire">Capire</a><a href="#mercati">I mercati</a><a href="#piazza">Piazza Affari</a><a href="#agenda">In agenda</a><a href="#perche">Chi siamo</a><a href="#iscriviti">Iscriviti</a>
+  <a href="#strategia">La strategia</a><a href="#punto">Il punto</a><a href="#notizie">Le notizie</a><a href="#capire">Capire</a><a href="#mercati">I mercati</a><a href="#piazza">Piazza Affari</a><a href="#agenda">In agenda</a><a href="#perche">Chi siamo</a><a href="#iscriviti">Iscriviti</a>
 </div></nav>
 
 <section class="sec gut story punto" id="punto"><div class="in">
@@ -505,11 +555,35 @@ table.mini th,table.mini td{white-space:normal}
 </div></section>
 
 <section class="sec gut" id="capire"><div class="in">
-  <p class="kicker">Capire <span class="rt">· strumento interattivo</span></p>
-  <h2>Perché un quarto di punto pesa più su alcune azioni che su altre</h2>
+  <p class="kicker">Capire <span class="rt">· strumenti</span></p>
+  <h2>Quanto diventano i risparmi con il tempo, e quanto se ne mangiano i costi</h2>
   <div class="main">
-    <p>In teoria il prezzo di un'azione è il valore di oggi degli utili che l'azienda produrrà in futuro. Per portare a oggi un euro che arriverà fra dieci anni si usa un tasso: il rendimento dei titoli di Stato più un premio per il rischio di possedere un'azienda invece di un'obbligazione. Quando la banca centrale alza i tassi, quell'euro futuro vale meno oggi. E vale molto meno se è lontano.</p>
-    <p>Il modo più semplice per vederlo è una formula da manuale: il multiplo che si può pagare per un euro di utili è uguale a 1 diviso la differenza tra il tasso richiesto e la crescita degli utili. Più la crescita si avvicina al tasso, più quella differenza è piccola, e più il multiplo diventa sensibile a ogni variazione. Prova a spostare i cursori.</p>
+    <p>L'interesse composto è il motore di ogni investimento di lungo periodo: ogni anno si guadagna non solo sul capitale messo da parte, ma anche sui guadagni degli anni precedenti. All'inizio la differenza quasi non si vede; dopo vent'anni gli interessi superano i soldi versati. Per questo il tempo conta più del momento in cui si entra.</p>
+    <p>Una regola pratica aiuta a farsi un'idea: dividendo 72 per il rendimento annuo si ottengono, più o meno, gli anni che servono a raddoppiare il capitale. Al 7% servono circa dieci anni, al 10% poco più di sette. Lo stesso meccanismo lavora al contrario sui costi: un punto di commissioni l'anno sembra poco, ma si compone anche lui. Sposta i cursori.</p>
+    <div class="calc" id="cc">
+      <div class="quick" id="ccq" role="group" aria-label="Rendimenti tipo"></div>
+      <div class="calc-row"><label for="ccp">Capitale iniziale <b id="ccpv"></b></label><input type="range" id="ccp" min="0" max="100000" step="1000" value="10000"></div>
+      <div class="calc-row"><label for="ccm">Versamento ogni mese <b id="ccmv"></b></label><input type="range" id="ccm" min="0" max="2000" step="50" value="200"></div>
+      <div class="calc-row"><label for="ccr">Rendimento annuo ipotetico, prima dei costi <b id="ccrv"></b></label><input type="range" id="ccr" min="0" max="12" step="0.5" value="7"></div>
+      <div class="calc-row"><label for="ccc">Costi annui del prodotto <b id="cccv"></b></label><input type="range" id="ccc" min="0" max="2.5" step="0.05" value="0.2"></div>
+      <div class="calc-row"><label for="ccy">Anni <b id="ccyv"></b></label><input type="range" id="ccy" min="1" max="40" step="1" value="30"></div>
+      <label class="cc-chk"><input type="checkbox" id="cci"> Mostra il valore in euro di oggi (inflazione al 2% l'anno)</label>
+      <div class="cc-out" aria-live="polite">
+        <div><i>Valore finale</i><b id="ccf"></b></div>
+        <div><i>Di cui versato da te</i><b id="ccv"></b></div>
+        <div><i>Di cui interessi composti</i><b id="ccg" class="pos"></b></div>
+      </div>
+      <div class="cc-fig" id="ccfig" role="img" aria-label="Crescita del capitale anno per anno: versamenti e interessi"></div>
+      <div class="cc-leg"><span style="--c:var(--ink-2)">Versato</span><span style="--c:var(--accent)">Interessi composti</span></div>
+      <p class="calc-cap" id="ccmsg"></p>
+    </div>
+    <p class="why"><b>I limiti, detti chiaramente.</b> Nessun investimento rende la stessa cifra ogni anno: le Borse alternano anni buoni e anni pessimi, e l'ordine in cui arrivano conta per chi versa o preleva. Il calcolo non considera tasse e imposte di bollo. Serve a capire l'effetto del tempo e dei costi, non a prevedere quanto si guadagnerà.</p>
+
+    <div class="concept">
+      <p class="kk">Il concetto della settimana</p>
+      <h3>Perché quando salgono i tassi scendono soprattutto le azioni che crescono di più</h3>
+      <p>In teoria il prezzo di un'azione è il valore di oggi degli utili che l'azienda produrrà in futuro. Per portare a oggi un euro che arriverà fra dieci anni si usa un tasso: il rendimento dei titoli di Stato più un premio per il rischio di possedere un'azienda invece di un'obbligazione. Quando i tassi salgono, quell'euro futuro vale meno oggi, e vale molto meno se è lontano.</p>
+      <p>Una formula da manuale lo rende visibile: il multiplo che si può pagare per un euro di utili è 1 diviso la differenza tra il tasso richiesto e la crescita degli utili. Più la crescita si avvicina al tasso, più quella differenza è piccola, e più il multiplo diventa sensibile a ogni variazione.</p>
     <div class="calc" id="pe">
       <div class="quick" id="peq" role="group" aria-label="Tre aziende tipo"></div>
       <div class="calc-row"><label for="pr">Rendimento del titolo di Stato a 10 anni <b id="prv"></b></label><input type="range" id="pr" min="1" max="7" step="0.25" value="5"></div>
@@ -526,13 +600,14 @@ table.mini th,table.mini td{white-space:normal}
       <tbody id="pet"></tbody>
     </table>
     <p class="calc-cap">Calcolo con titolo di Stato al 5% e premio per il rischio del 4%. Il 5% è vicino al rendimento del Treasury americano a dieci anni di inizio dicembre.</p>
-    <p>Lo stesso rialzo di un quarto di punto toglie circa il 3% al valore teorico di un'azienda matura e quasi l'8% a quello di un'azienda che cresce in fretta. È il motivo per cui, nei giorni di tassi in salita, i titoli tecnologici tendono a scendere più dei titoli di banche, assicurazioni o servizi pubblici: i loro utili sono più lontani nel tempo, e la distanza amplifica l'effetto dello sconto.</p>
+    <p>Un rialzo di un quarto di punto toglie circa il 3% al valore teorico di un'azienda matura e quasi l'8% a quello di un'azienda che cresce in fretta. È il motivo per cui, nei giorni di tassi in salita, i titoli tecnologici tendono a scendere più dei titoli di banche, assicurazioni o servizi pubblici: i loro utili sono più lontani nel tempo, e la distanza amplifica l'effetto dello sconto.</p>
     <p class="why"><b>I limiti, detti chiaramente.</b> La formula vale solo se la crescita resta stabile per sempre e inferiore al tasso richiesto, cosa che nessuna azienda reale garantisce. Il premio per il rischio cambia con l'umore del mercato, e un rialzo dei tassi può arrivare insieme a utili più alti. Serve a capire la direzione e la forza della relazione, non a dare un prezzo a un titolo.</p>
+    </div>
   </div>
   <aside class="margin" aria-label="Note a margine">
-    <div class="note"><span class="n">20×</span><small>il multiplo con tasso al 9% e crescita al 4%</small></div>
-    <div class="note"><span class="n neg">−7,7%</span><small>l'effetto di +0,25 punti su un'azienda che cresce del 6% l'anno</small></div>
-    <div class="note"><span class="n neg">−3,4%</span><small>lo stesso rialzo su un'azienda che cresce del 2%</small></div>
+    <div class="note"><span class="n">17.449 €</span><small>quanto diventano 1.000 euro al 10% l'anno in 30 anni</small></div>
+    <div class="note"><span class="n">~10 anni</span><small>il tempo per raddoppiare al 7% l'anno (regola del 72)</small></div>
+    <div class="note"><span class="n neg">−69.000 €</span><small>quanto costano in 30 anni costi dell'1,5% invece dello 0,2%, con 10.000 euro iniziali e 200 al mese al 7%</small></div>
   </aside>
   <div class="full"><div class="share" data-id="capire"></div></div>
 </div></section>
@@ -550,6 +625,30 @@ table.mini th,table.mini td{white-space:normal}
     var m=pe(.09,c[1]/100),m2=pe(.0925,c[1]/100),tr=document.createElement("tr");
     [c[0],c[1]+"%",f(m,1)+"×",f(m2,1)+"× (−"+f((1-m2/m)*100,1)+"%)"].forEach(function(t){var td=document.createElement("td");td.textContent=t;tr.appendChild(td)});document.getElementById("pet").appendChild(tr)});
   [r,p,g].forEach(function(x){x.addEventListener("input",up)});up()})();
+</script>
+
+<script>/*CAPIRE-CC-V41*/
+(function(){var q=function(i){return document.getElementById(i)};var P=q("ccp"),Mo=q("ccm"),R=q("ccr"),C=q("ccc"),Y=q("ccy"),I=q("cci"),fig=q("ccfig");if(!P||!fig)return;
+  var f=function(v,d){return v.toLocaleString("it-IT",{minimumFractionDigits:d||0,maximumFractionDigits:d||0})},eu=function(v){return f(Math.round(v))+" €"};
+  function sim(p,m,r,c,y){var rm=Math.pow(1+r-c,1/12)-1,v=p,dep=p,out=[[0,p,p]];for(var k=1;k<=y*12;k++){v=v*(1+rm)+m;dep+=m;if(k%12===0)out.push([k/12,v,dep])}return out}
+  function draw(s,defl){var W=fig.clientWidth||600,H=fig.clientHeight||220,L=58,Rr=8,T=10,B=24,n=s.length-1;var vals=s.map(function(x,i){var d=defl?Math.pow(1.02,x[0]):1;return[x[0],x[1]/d,Math.min(x[2],x[1])/d]});
+    var mx=Math.max.apply(null,vals.map(function(x){return x[1]}))||1,X=function(i){return L+(W-L-Rr)*i/Math.max(1,n)},Yp=function(v){return T+(H-T-B)*(1-v/mx)};
+    var pa=function(k){return vals.map(function(x,i){return(i?"L":"M")+X(i).toFixed(1)+" "+Yp(x[k]).toFixed(1)}).join("")};
+    var svg='<svg viewBox="0 0 '+W+' '+H+'" aria-hidden="true">';
+    for(var g=0;g<=4;g++){var v=mx*g/4,y=Yp(v);svg+='<line x1="'+L+'" x2="'+(W-Rr)+'" y1="'+y+'" y2="'+y+'" stroke="var(--rule)" stroke-width="1"/><text x="'+(L-6)+'" y="'+(y+4)+'" text-anchor="end">'+(v>=1e6?f(v/1e6,1)+" mln":f(Math.round(v/1000))+"k")+'</text>'}
+    var step=n>20?10:n>8?5:1;for(var a=0;a<=n;a+=step){svg+='<text x="'+X(a)+'" y="'+(H-6)+'" text-anchor="middle">'+a+(a===n?" anni":"")+'</text>'}
+    svg+='<path d="'+pa(1)+'L'+X(n)+' '+Yp(0)+'L'+X(0)+' '+Yp(0)+'Z" fill="var(--accent)" fill-opacity=".22"/>';
+    svg+='<path d="'+pa(2)+'L'+X(n)+' '+Yp(0)+'L'+X(0)+' '+Yp(0)+'Z" fill="var(--ink-2)" fill-opacity=".28"/>';
+    svg+='<path d="'+pa(1)+'" fill="none" stroke="var(--accent)" stroke-width="2.4"/></svg>';fig.innerHTML=svg}
+  function up(){var p=+P.value,m=+Mo.value,r=+R.value/100,c=+C.value/100,y=+Y.value,defl=I.checked,d=defl?Math.pow(1.02,y):1;
+    q("ccpv").textContent=eu(p);q("ccmv").textContent=eu(m);q("ccrv").textContent=f(+R.value,1)+"%";q("cccv").textContent=f(+C.value,2)+"%";q("ccyv").textContent=y;
+    var s=sim(p,m,r,c,y),last=s[s.length-1],fin=last[1]/d,dep=last[2]/d,s0=sim(p,m,r,0,y),fin0=s0[s0.length-1][1]/d;
+    q("ccf").textContent=eu(fin);q("ccv").textContent=eu(dep);var g=fin-dep;q("ccg").textContent=(g<0?"−":"")+eu(Math.abs(g));q("ccg").className=g<0?"neg":"pos";
+    var msg=(defl?"In euro di oggi, al netto di un'inflazione del 2% l'anno. ":"")+(r-c>0?"Al "+f((r-c)*100,1)+"% netto il capitale raddoppia in circa "+f(72/((r-c)*100),0)+" anni. ":"")+(c>0?"Senza costi arriveresti a "+eu(fin0)+": i costi valgono "+eu(fin0-fin)+".":"");
+    q("ccmsg").textContent=msg;draw(s,defl)}
+  [["Conto deposito, 3%",3],["Obbligazioni e azioni, 5%",5],["Azioni globali, 7%",7],["Ipotesi ottimista, 10%",10]].forEach(function(x){var b=document.createElement("button");b.type="button";b.className="chip";b.textContent=x[0];b.addEventListener("click",function(){R.value=x[1];up()});q("ccq").appendChild(b)});
+  [P,Mo,R,C,Y,I].forEach(function(x){x.addEventListener("input",up)});
+  if(window.ResizeObserver){var ro=new ResizeObserver(function(){up()});ro.observe(fig)}up()})();
 </script>
 
 <section class="sec gut" id="mercati"><div class="in">
@@ -617,7 +716,8 @@ table.mini th,table.mini td{white-space:normal}
   <h2>Il prezzo cambia ogni secondo. Il valore no. Noi raccontiamo la distanza.</h2>
   <div class="main">
     <p>Il prezzo di un'azione si muove ogni secondo. Il valore di un'azienda cambia lentamente, con i suoi conti, i suoi clienti e le scelte di chi la guida. Quasi tutta l'informazione finanziaria insegue il primo. Il Margine prova a spiegare il secondo, e la distanza tra i due: lì si capisce che cosa sta succedendo davvero.</p>
-    <p>Due volte a settimana scegliamo i fatti che contano, li controlliamo sulle fonti originali e li spieghiamo fino in fondo: perché sono successi, che cosa cambiano, che cosa sta sfuggendo e che cosa guardare dopo. Scriviamo per persone intelligenti che non hanno tempo da perdere, non per principianti da intrattenere.</p>
+    <p>Una volta a settimana, il sabato, scegliamo i fatti che contano, li controlliamo sulle fonti originali e li spieghiamo fino in fondo: perché sono successi, che cosa cambiano, che cosa sta sfuggendo e che cosa guardare dopo. Scriviamo per persone intelligenti che non hanno tempo da perdere, non per principianti da intrattenere.</p>
+    <p><b>Perché il sabato.</b> Usciamo una volta a settimana, a Borse chiuse, per tre ragioni. La settimana è finita e i numeri sono definitivi: niente prezzi a metà seduta. Abbiamo il tempo di controllare ogni fatto sulle fonti originali e di spiegarlo fino in fondo, invece di inseguire la notizia del giorno. E il sabato chi legge ha il tempo di farlo con calma, e di arrivare al lunedì sapendo che cosa guardare.</p>
     <p><mark>Il Margine è gratuito.</mark> Non vendiamo consigli, non abbiamo sponsor e non guadagniamo se compri o vendi qualcosa. L'unico modo che abbiamo di crescere è meritarci il tuo tempo, e che tu ci consigli a qualcuno.</p>
   </div>
   <div class="full">
@@ -636,9 +736,9 @@ table.mini th,table.mini td{white-space:normal}
 <section class="gut sub" id="iscriviti" aria-label="Iscriviti gratis"><div class="in">
   <div class="sub-card">
     <div>
-      <p class="kicker">Gratis, il lunedì e il giovedì</p>
-      <h2>Ricevi Il Margine prima che apra Piazza Affari</h2>
-      <p>Un approfondimento spiegato fino in fondo, le notizie che contano con il loro perché, uno strumento per capire da soli. Dodici minuti, due volte a settimana.</p>
+      <p class="kicker">Gratis, ogni sabato</p>
+      <h2>Ricevi Il Margine il sabato mattina</h2>
+      <p>Un approfondimento spiegato fino in fondo, le notizie che contano con il loro perché, uno strumento per capire da soli. Quindici minuti, una volta a settimana.</p>
     </div>
     <form class="sub-form" id="subform" novalidate>
       <label for="subemail">Il tuo indirizzo email</label>
@@ -731,7 +831,7 @@ table.mini th,table.mini td{white-space:normal}
 </div></section>
 
 <footer class="disc gut"><div class="in">
-  <p><b>Il Margine</b> esce gratis il lunedì e il giovedì. Il lunedì guarda la settimana che inizia, il giovedì fa il punto dopo le decisioni di metà settimana. <b>Errata corrige:</b> nessuna correzione dal numero precedente.</p>
+  <p><b>Il Margine</b> esce gratis ogni sabato mattina, a Borse chiuse: la settimana appena finita, spiegata con calma, e quella che arriva. <b>Errata corrige:</b> nessuna correzione dal numero precedente.</p>
   <p class="warn">Contenuto informativo, non consulenza né sollecitazione all'investimento. Prezzi al 09/12/2026 (Asia, materie prime, cambio e bitcoin al 10/12), fonte Yahoo Finance. Investire comporta il rischio di perdere il capitale.</p>
 </div></footer>
 
@@ -746,7 +846,12 @@ document.querySelectorAll(".share").forEach(function(box){var id=box.dataset.id,
   c.addEventListener("click",function(){var done=function(){ok.textContent="Link copiato."};try{navigator.clipboard.writeText(u).then(done,function(){ok.textContent=u})}catch(x){ok.textContent=u}});box.appendChild(c);box.appendChild(ok);
   if(navigator.share){var n=document.createElement("button");n.type="button";n.textContent="Altro…";n.addEventListener("click",function(){navigator.share({title:"Il Margine: "+title,url:u}).catch(function(){})});box.appendChild(n)}});
 var f=document.getElementById("subform");if(f)f.addEventListener("submit",function(e){e.preventDefault();var m=document.getElementById("submsg"),v=document.getElementById("subemail").value.trim();
-  m.textContent=/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(v)?"Grazie. L'iscrizione via email apre con il nuovo sito, a breve: il tuo indirizzo non è stato salvato. Intanto salva questa pagina, la aggiorniamo il lunedì e il giovedì.":"Controlla l'indirizzo email."})})();</script>
+  m.textContent=/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(v)?"Grazie. L'iscrizione via email apre con il nuovo sito, a breve: il tuo indirizzo non è stato salvato. Intanto salva questa pagina: la aggiorniamo ogni sabato.":"Controlla l'indirizzo email."})})();</script>
+<script>/*LINKS-V41*/(function(){
+  document.querySelectorAll('a[href^="http"]').forEach(function(a){a.target="_blank";a.rel="noopener noreferrer"});
+  function goHash(){var id=decodeURIComponent((location.hash||"").slice(1));if(!/^[a-z0-9-]{1,40}$/.test(id))return;var t=document.getElementById(id);if(!t)return;
+    var bar=document.querySelector(".toc"),off=(bar?bar.offsetHeight:0)+8;window.scrollTo(0,t.getBoundingClientRect().top+(window.pageYOffset||0)-off)}
+  window.addEventListener("load",function(){setTimeout(goHash,60)});window.addEventListener("hashchange",goHash)})();</script>
 <script>/*NAV-FIX*/(function(){function go(id){var t=document.getElementById(id);if(!t)return false;var bar=document.querySelector(".toc"),off=(bar?bar.offsetHeight:0)+8,y=t.getBoundingClientRect().top+(window.pageYOffset||document.documentElement.scrollTop)-off,rm=window.matchMedia&&matchMedia("(prefers-reduced-motion:reduce)").matches;try{window.scrollTo({top:y,behavior:(rm||Math.abs(y-(window.pageYOffset||0))>2500)?"auto":"smooth"})}catch(e){window.scrollTo(0,y)}return true}
 document.addEventListener("click",function(e){var a=e.target&&e.target.closest?e.target.closest('a[href^="#"]'):null;if(!a)return;var id=decodeURIComponent(a.getAttribute("href").slice(1));if(id&&go(id)){e.preventDefault();e.stopPropagation()}},true)})();</script>
 <script>/*EXT-START*/var EXT_DATA=`AVGO|Broadcom Inc.|USD|316.37|1.39|-1.0|-14.7|-8.1|-21.6|246.1|447.1|1639146600|1796850001|100,86,94,89,80,88,81,74,90,99,106,102,141,138,137,160,189,212,226,239,289,281,300,281,390,345,295,409,481,510,603,663,605,572,693,665,659,629,556,547
@@ -2960,6 +3065,11 @@ TCOM|1.2|-4.3|-10.4|-41.4|-39.9|28.7|62.8|2026-12-09
 LI|-10.8|-14.9|-25.6|-38.0|-39.6|-69.9|-67.7|2026-12-09
 XPEV|-4.3|-22.0|-48.5|-60.7|-59.8|-47.4|-83.0|2026-12-09
 RACE|2.8|-1.3|15.6|13.1|11.4|15.6|64.6|2026-12-09`;/*EXT-END*/</script>
+<script>/*STRAT-V41*/
+/* Valori della Strategia Indipendente: li scrive a ogni numero l'esecuzione automatica, dal foglio Movimenti.
+   rend = rendimento in euro dall'inizio (percentuale, es. 8.4); sett = ultima settimana; null finché non c'è una posizione. */
+var STRAT={inizio:"2026-01-01",rend:null,sett:null,aggiornato:""};
+</script>
 <script>
 (function(){
 var DATA=`AMP.MI|Amplifon S.p.A.|EUR|12.645|-2.73|6.9|18.7|-6.5|-7.1|-52.8|-67.6|1638745200|1796834368|100,86,86,91,63,73,60,61,65,67,73,87,82,73,68,67,76,78,78,83,76,71,67,59,62,60,40,50,50,38,39,35,35,26,24,27,31,29,29,32
@@ -3189,10 +3299,28 @@ var col=function(v,night){return v>=0?(night?"var(--up-n)":"var(--up)"):(night?"
 // condivisione: testo ricavato dalla pagina, cosi resta allineato al numero
 (function(){var h=document.querySelector(".hero h2"),l=document.querySelector(".hero .lead");if(!h)return;
   var b=Array.prototype.map.call(document.querySelectorAll(".hero .brief li"),function(x){return"• "+x.textContent.trim()});
-  var txt="*Il Margine* — "+document.querySelector(".issue").innerText.split("\n").slice(0,2).join(", ")+"\n\n*"+h.textContent.trim()+"*\n"+(l?l.textContent.trim()+"\n\n":"")+b.join("\n")+"\n\nInformazione e divulgazione, non consulenza finanziaria.";
+  var txt="*Il Margine* — "+document.querySelector(".issue").innerText.split("\n").slice(0,2).join(", ")+"\n\n*"+h.textContent.trim()+"*\n"+(l?l.textContent.trim()+"\n\n":"")+b.join("\n")+"\n\nLeggi tutto: https://claude.ai/artifact/QMByvGP6QkJmH7YZXqwprU\n\nInformazione e divulgazione, non consulenza finanziaria.";
   $("wa1").href="https://wa.me/?text="+encodeURIComponent(txt);
   $("cp1").addEventListener("click",function(){var ok=function(){$("cpmsg").textContent="Riassunto copiato."},ko=function(){$("cpmsg").textContent="Copia non riuscita: seleziona il testo a mano."};
     try{navigator.clipboard.writeText(txt).then(ok,ko)}catch(e){ko()}})})();
+
+
+// v4.1 Strategia Indipendente vs indici (in euro)
+(function(){var box=$("st-rows");if(!box||typeof STRAT!=="object")return;
+  var fx=D["EURUSD=X"],eur=function(r,usd){if(r==null)return null;if(!usd)return r;if(!fx||fx.r.YTD==null)return null;return((1+r/100)/(1+fx.r.YTD/100)-1)*100};
+  var eurW=function(r,usd){if(r==null)return null;if(!usd)return r;if(!fx||fx.r["5D"]==null)return null;return((1+r/100)/(1+fx.r["5D"]/100)-1)*100};
+  var rows=[["Strategia Indipendente",STRAT.rend,STRAT.sett,true]];
+  [["^GSPC","S&P 500",1],["URTH","MSCI World",1],["FTSEMIB.MI","FTSE MIB",0]].forEach(function(x){var d=D[x[0]];if(!d)return;rows.push([x[1],eur(d.r.YTD,x[2]),eurW(d.r["5D"],x[2]),false])});
+  var mx=Math.max.apply(null,rows.map(function(r){return Math.abs(r[1]||0)}))||1;
+  rows.forEach(function(r){var row=el("div","srow"+(r[3]?" me":""));row.setAttribute("role","row");
+    var n=el("span",null,r[0]);n.setAttribute("role","rowheader");row.appendChild(n);
+    if(r[1]==null){var w=el("span","wait",r[3]?"Parte dal primo acquisto registrato":"n.d.");w.style.gridColumn="2 / 4";row.appendChild(w)}
+    else{var t=el("div","t"),f=el("div","f"+(r[1]<0?" neg":""));f.style.left="0";f.style.width=Math.max(2,Math.abs(r[1])/mx*100)+"%";t.appendChild(f);row.appendChild(t);
+      var b=el("b",null,pct(r[1]));if(r[2]!=null)b.appendChild(el("small",null,"settimana "+pct(r[2])));row.appendChild(b)}
+    box.appendChild(row)});
+  var dd=D["^GSPC"]?new Date(D["^GSPC"].t1*1000):null,ds=dd?dd.toLocaleDateString("it-IT",{day:"numeric",month:"long",year:"numeric"}):"";
+  $("st-sn").textContent=STRAT.rend==null?"Rendimento in euro dall'inizio del 2026. Il confronto della Strategia parte dal primo acquisto registrato: da quel giorno la misuriamo qui, ogni sabato, contro chi avesse comprato il mercato con un ETF.":"Rendimento in euro dall'inizio del 2026"+(STRAT.inizio!=="2026-01-01"?" (Strategia dal "+STRAT.inizio+")":"")+". Il termine di paragone è chi avesse comprato il mercato con un ETF.";
+  $("st-foot").textContent="Dati al "+ds+". S&P 500 e FTSE MIB: indici di prezzo, dividendi esclusi; MSCI World: ETF iShares, dividendi inclusi. Valori in dollari convertiti in euro al cambio di mercato. Il portafoglio è quello di uno dei curatori: racconta le sue scelte, non è un consiglio."})();
 
 // ticker
 (function(){var list=["FTSEMIB.MI","^STOXX50E","^GDAXI","^GSPC","^IXIC","^N225","^IBEX","NVDA","ASML.AS","STMMI.MI","STLAM.MI","UCG.MI","ENEL.MI","GC=F","SI=F","BZ=F","EURUSD=X","BTC-EUR"];
