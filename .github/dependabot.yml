@@ -1,0 +1,14 @@
+# Aggiornamenti di sicurezza delle dipendenze (12/12/2026): Dependabot apre una pull request a settimana,
+# nessuna modifica arriva su main senza essere unita a mano.
+version: 2
+updates:
+  - package-ecosystem: "github-actions"
+    directory: "/"
+    schedule:
+      interval: "weekly"
+    open-pull-requests-limit: 3
+  - package-ecosystem: "pip"
+    directory: "/"
+    schedule:
+      interval: "weekly"
+    open-pull-requests-limit: 3
