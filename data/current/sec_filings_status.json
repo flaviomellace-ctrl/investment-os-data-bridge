@@ -1,6 +1,6 @@
 {
  "version": "SEC_FILINGS_FEED v1.0",
- "fetched_at_utc": "2026-12-12T11:54:05Z",
+ "fetched_at_utc": "2026-12-12T12:04:56Z",
  "lookback_days": 14,
  "acceptance_datetime_note": "valore EDGAR grezzo (acceptanceDateTime): usare per l'ordine, la data vale filing_date",
  "n_tickers": 15,
