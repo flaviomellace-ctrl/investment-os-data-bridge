@@ -1,7 +1,7 @@
 {
- "finished_at_utc": "2026-12-12T12:04:56Z",
- "run_id": "48971821997",
- "requested_by": "weekly-report",
+ "finished_at_utc": "2026-12-14T09:10:16Z",
+ "run_id": "49250934889",
+ "requested_by": "decision-gate",
  "prices": "success",
  "early_warning": "success",
  "sec_filings": "success"
