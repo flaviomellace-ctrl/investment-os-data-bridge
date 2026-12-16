@@ -1,6 +1,6 @@
 ticker,level,flags,last_quarter_end,rev_q_yoy_pct,rev_ttm_yoy_pct,opinc_q_yoy_pct,opinc_ttm_yoy_pct,ni_q_yoy_pct,ni_ttm_yoy_pct,eightk_30d,form4_90d,insider_buys_90d_usd,insider_sales_90d_usd,insider_planned_sales_90d_usd,short_date,short_interest,days_to_cover,short_change_pct,eps_rev_30d_pct,tags,sec_status,cik
 SYF,VERDE,,2026-09-30,,,,,-17.2,-6.8,"2026-12-08:7.01 ; 2026-12-08:7.01,9.01",31,0,0,0,,,,,,-/-/NetIncomeLoss,PRESENT,1601712
-CMCSA,GIALLO,TRIM_DETERIORO,2026-09-30,-6.1,-0.2,-3.9,-18.4,3.5,-49.9,,16,0,0,0,11/30/2026,88722461,3.1,-0.9,,RevenueFromContractWithCustomerExcludingAssessedTax/OperatingIncomeLoss/NetIncomeLoss,PRESENT,1166691
+CMCSA,GIALLO,TRIM_DETERIORO INSIDER_VENDITE,2026-09-30,-6.1,-0.2,-3.9,-18.4,3.5,-49.9,,17,0,5416502,0,11/30/2026,88722461,3.1,-0.9,,RevenueFromContractWithCustomerExcludingAssessedTax/OperatingIncomeLoss/NetIncomeLoss,PRESENT,1166691
 AMP,VERDE,,2026-09-30,6.1,8.8,,,23.5,14.8,,2,0,1253680,0,,,,,,Revenues/-/NetIncomeLoss,PRESENT,820027
 ADBE,GIALLO,8K_ATTENZIONE INSIDER_VENDITE,2026-08-28,12.9,12.0,8.3,10.3,3.1,4.7,"2026-12-09:2.02,9.01 ; 2026-12-01:5.02",13,0,31344876,0,11/30/2026,17778801,4.4,6.1,,Revenues/OperatingIncomeLoss/NetIncomeLoss,PRESENT,796343
 CHTR,GIALLO,TRIM_DETERIORO,2026-09-30,9.1,1.0,-212.6,-53.9,-310.8,-72.9,,3,0,149780,0,11/30/2026,16199858,4.6,-9.3,,Revenues/OperatingIncomeLoss/NetIncomeLoss,PRESENT,1091667
