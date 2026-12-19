@@ -35,7 +35,7 @@ jobs:
         run: python src/r10e_reconciliation_evidence.py
       - name: Preserve primary sources and diagnostics
         if: always()
-        uses: actions/upload-artifact@v4
+        uses: actions/upload-artifact@v7
         with:
           name: r10e-primary-evidence-${{ github.run_id }}-${{ github.run_attempt }}
           path: |
