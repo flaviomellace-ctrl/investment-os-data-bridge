@@ -8,6 +8,15 @@ Scrive:
 - data/current/watchlist_history.csv (ultime ~10 sedute per ticker)
 Nessun dato mancante viene trasformato in zero: se un ticker fallisce
 la riga riporta status=MISSING.
+
+21/12/2026 (correzione approvata da Flavio): dal 17/12 api.nasdaq.com non risponde dai runner GitHub
+(ReadTimeout). Con 3 tentativi da 30 s per ticker lo step durava ~26 minuti e il job (30 min) veniva
+annullato, perdendo anche campanelli EARLY WARNING e filing SEC. Ora:
+- timeout breve (connessione 5 s, lettura 15 s) e 2 tentativi;
+- interruttore: dopo NET_FAIL_LIMIT errori di rete consecutivi la fonte e' considerata irraggiungibile
+  e i ticker restanti sono MISSING senza ulteriori richieste;
+- se TUTTI i ticker sono MISSING i file esistenti NON vengono sovrascritti (restano le ultime chiusure
+  buone, con la loro data: il Sentinel ne vede l'eta') e lo script esce con codice 1.
 """
 
 from __future__ import annotations
@@ -24,6 +33,10 @@ import requests
 ROOT = Path(__file__).resolve().parents[1]
 OUT_DIR = ROOT / "data" / "current"
 TICKERS_FILE = ROOT / "data" / "watchlist_tickers.txt"
+
+NET_FAIL_LIMIT = 3          # errori di rete consecutivi prima di considerare la fonte irraggiungibile
+TIMEOUT = (5, 15)            # (connessione, lettura) in secondi
+NET_ERRORS = {"ReadTimeout", "ConnectTimeout", "ConnectionError", "Timeout", "SSLError", "ProxyError"}
 
 URL = "https://api.nasdaq.com/api/quote/{sym}/historical"
 HEADERS = {
@@ -56,10 +69,10 @@ def fetch(sym: str, days: int = 20):
         "limit": "50",
     }
     last_err = ""
-    for attempt in range(3):
+    for attempt in range(2):
         try:
             r = requests.get(URL.format(sym=sym.replace(".", "/")), headers=HEADERS,
-                             params=params, timeout=30)
+                             params=params, timeout=TIMEOUT)
             if r.status_code == 200:
                 rows = (((r.json() or {}).get("data") or {}).get("tradesTable") or {}).get("rows") or []
                 out = []
@@ -80,13 +93,35 @@ def fetch(sym: str, days: int = 20):
     return [], last_err
 
 
+def collect(tickers, fetch_fn=None, pause=1.0):
+    """Scarica i ticker in ordine; dopo NET_FAIL_LIMIT errori di rete consecutivi smette di chiamare la fonte."""
+    fetch_fn = fetch_fn or fetch
+    results, consecutive_net, breaker = [], 0, False
+    for sym in tickers:
+        if breaker:
+            results.append((sym, [], "fonte irraggiungibile, non interrogata"))
+            continue
+        rows, err = fetch_fn(sym)
+        results.append((sym, rows, err))
+        if rows:
+            consecutive_net = 0
+        elif err in NET_ERRORS:
+            consecutive_net += 1
+            if consecutive_net >= NET_FAIL_LIMIT:
+                breaker = True
+        else:
+            consecutive_net = 0
+        if pause:
+            time.sleep(pause)
+    return results
+
+
 def main() -> int:
     tickers = [t.strip().upper() for t in TICKERS_FILE.read_text().splitlines()
                if t.strip() and not t.startswith("#")]
     fetched_at = dt.datetime.now(dt.timezone.utc).strftime("%Y-%m-%dT%H:%M:%SZ")
     latest, history, missing = [], [], 0
-    for sym in tickers:
-        rows, err = fetch(sym)
+    for sym, rows, err in collect(tickers):
         if rows:
             last = rows[-1]
             prev = rows[-2]["close"] if len(rows) > 1 else None
@@ -103,8 +138,10 @@ def main() -> int:
                            "change_pct": "", "status": f"MISSING ({err})",
                            "source": "api.nasdaq.com historical", "fetched_at_utc": fetched_at})
         print(f"{sym}: {latest[-1]['status']} {latest[-1]['date']} {latest[-1]['close']}")
-        time.sleep(1)
 
+    if missing == len(tickers):
+        print(f"ticker: {len(tickers)}, missing: {missing}. Fonte irraggiungibile: file esistenti NON sovrascritti.")
+        return 1
     OUT_DIR.mkdir(parents=True, exist_ok=True)
     with open(OUT_DIR / "watchlist_prices.csv", "w", newline="") as f:
         w = csv.DictWriter(f, fieldnames=list(latest[0].keys()))
@@ -115,7 +152,7 @@ def main() -> int:
         w.writeheader()
         w.writerows(history)
     print(f"ticker: {len(tickers)}, missing: {missing}")
-    return 1 if missing == len(tickers) else 0
+    return 0
 
 
 if __name__ == "__main__":

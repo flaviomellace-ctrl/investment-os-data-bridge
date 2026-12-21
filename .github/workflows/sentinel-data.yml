@@ -33,19 +33,24 @@ jobs:
         with:
           python-version: "3.12"
       - run: pip install "requests>=2.32,<3"
+      # 21/12/2026: limiti per step, cosi' un fornitore lento non fa annullare l'intero job (30 min)
+      # e i dati degli altri step vengono comunque salvati.
       - name: Prezzi
         id: prices
         continue-on-error: true
+        timeout-minutes: 8
         run: python src/watchlist_prices.py
       - name: Campanelli EARLY WARNING
         id: ew
         continue-on-error: true
+        timeout-minutes: 14
         env:
           SEC_CONTACT_EMAIL: ${{ secrets.SEC_CONTACT_EMAIL }}
         run: python src/early_warning.py
       - name: Filing SEC recenti
         id: filings
         continue-on-error: true
+        timeout-minutes: 6
         env:
           SEC_CONTACT_EMAIL: ${{ secrets.SEC_CONTACT_EMAIL }}
         run: python src/sec_filings_feed.py
