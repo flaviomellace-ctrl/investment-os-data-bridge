@@ -15,6 +15,12 @@ Scrive:
 - data/current/estimate_revisions.csv  variazione del consenso EPS dell'anno in corso e del prossimo rispetto
   alla fotografia più vicina a 30 e 90 giorni prima (vuota finché l'archivio non ha quella profondità)
 Dati mancanti: vuoti con stato MISSING, mai zero.
+
+Base delle stime EPS (nota del 21/12/2026): i valori sono il consenso Zacks mostrato su nasdaq.com. La base Zacks
+non coincide ne' con l'EPS GAAP ne' con l'EPS "non-GAAP" della societa' (es. ADBE FY27: Zacks 22,87, guidance GAAP
+21,25-21,45, guidance non-GAAP 28,00-28,20; Zacks esclude in genere ammortamenti e voci non ricorrenti ma include la
+SBC: inferenza da verificare caso per caso). La colonna eps_basis lo dichiara in ogni riga: non confrontare questi
+valori con la guidance aziendale senza riconciliare la base. Le revisioni % (stessa fonte, stessa base) restano valide.
 """
 from __future__ import annotations
 
@@ -37,7 +43,9 @@ S.headers.update({"User-Agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) Apple
                                 "(KHTML, like Gecko) Chrome/124.0 Safari/537.36",
                   "Accept": "application/json, text/plain, */*", "Referer": "https://www.nasdaq.com/"})
 FIELDS = ["ticker", "snapshot_date", "fy0_end", "fy0_eps", "fy0_n", "fy0_high", "fy0_low", "fy1_end", "fy1_eps",
-          "fy1_n", "q0_end", "q0_eps", "q0_n", "target_mean", "target_high", "target_low", "rating", "status"]
+          "fy1_n", "q0_end", "q0_eps", "q0_n", "target_mean", "target_high", "target_low", "rating", "status",
+          "eps_basis"]
+EPS_BASIS = "Zacks consensus via nasdaq.com (non GAAP, non non-GAAP aziendale)"
 
 
 LAST_ERR = {}
@@ -66,7 +74,7 @@ def num(x):
 
 
 def snap(sym):
-    row = {"ticker": sym, "snapshot_date": dt.date.today().isoformat()}
+    row = {"ticker": sym, "snapshot_date": dt.date.today().isoformat(), "eps_basis": EPS_BASIS}
     q = sym.replace(".", "/")
     f = get(f"https://api.nasdaq.com/api/analyst/{q}/earnings-forecast")
     d = (f or {}).get("data") or {}
