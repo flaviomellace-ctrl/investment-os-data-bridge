@@ -45,6 +45,7 @@ def test_all_missing_keeps_existing_files(tmp_path, monkeypatch):
     monkeypatch.setattr(wp, "OUT_DIR", out)
     monkeypatch.setattr(wp, "TICKERS_FILE", tick)
     monkeypatch.setattr(wp, "fetch", lambda sym: ([], "ReadTimeout"))
+    monkeypatch.setattr(wp, "fetch_yahoo", lambda sym: ([], "HTTP 404"))
     monkeypatch.setattr(wp.time, "sleep", lambda s: None)
     assert wp.main() == 1
     assert "201.28" in (out / "watchlist_prices.csv").read_text()
@@ -57,7 +58,8 @@ def test_partial_success_writes_files(tmp_path, monkeypatch):
     monkeypatch.setattr(wp, "OUT_DIR", out)
     monkeypatch.setattr(wp, "TICKERS_FILE", tick)
     monkeypatch.setattr(wp, "fetch", lambda sym: (ROW, "") if sym == "ADBE" else ([], "HTTP 404"))
+    monkeypatch.setattr(wp, "fetch_yahoo", lambda sym: ([], "risultato vuoto"))
     monkeypatch.setattr(wp.time, "sleep", lambda s: None)
     assert wp.main() == 0
     txt = (out / "watchlist_prices.csv").read_text()
-    assert "ADBE,2026-12-18,10.0" in txt and "MISSING (HTTP 404)" in txt
+    assert "ADBE,2026-12-18,10.0" in txt and "MISSING (HTTP 404; riserva: risultato vuoto)" in txt
