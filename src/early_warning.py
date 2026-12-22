@@ -194,8 +194,25 @@ def eightk(sub):
     return items
 
 
+NQ_FAIL_LIMIT = 3            # 22/12/2026: dopo 3 titoli senza risposta la fonte short interest non si interroga piu'
+_NQ_STATE = {"fails": 0}
+
+
+def nq_get(url, **kw):
+    """Una sola richiesta breve per titolo, con interruttore: lo short interest non deve bloccare i campanelli SEC."""
+    if _NQ_STATE["fails"] >= NQ_FAIL_LIMIT:
+        return None
+    try:
+        r = NQ.get(url, timeout=(5, 15), **kw)
+        _NQ_STATE["fails"] = 0
+        return r if r.status_code == 200 else None
+    except Exception:
+        _NQ_STATE["fails"] += 1
+        return None
+
+
 def short_interest(sym):
-    r = get(NQ, f"https://api.nasdaq.com/api/quote/{sym}/short-interest", params={"assetClass": "stocks"})
+    r = nq_get(f"https://api.nasdaq.com/api/quote/{sym}/short-interest", params={"assetClass": "stocks"})
     if not r:
         return None
     try:
@@ -283,10 +300,12 @@ def main() -> int:
         if si:
             row["short_date"], row["short_interest"], row["days_to_cover"] = si[0], f"{si[1]:.0f}", fmt(si[2])
             row["short_change_pct"] = fmt(si[3])
+            row["short_status"] = "PRESENT"
             if si[3] is not None and si[3] >= 30:
                 flags.append("SHORT_SU")
         else:
             row["short_date"] = row["short_interest"] = row["days_to_cover"] = row["short_change_pct"] = ""
+            row["short_status"] = "MISSING"  # SHORT_SU non valutabile: non equivale a "nessun aumento"
         rv = REVISIONS.get(t, {})
         for k in ("fy0", "fy1"):
             for lab, thr in (("30d", -5.0), ("90d", -10.0)):
@@ -301,7 +320,7 @@ def main() -> int:
     fields = ["ticker", "level", "flags", "last_quarter_end", "rev_q_yoy_pct", "rev_ttm_yoy_pct",
               "opinc_q_yoy_pct", "opinc_ttm_yoy_pct", "ni_q_yoy_pct", "ni_ttm_yoy_pct", "eightk_30d",
               "form4_90d", "insider_buys_90d_usd", "insider_sales_90d_usd", "insider_planned_sales_90d_usd", "short_date", "short_interest",
-              "days_to_cover", "short_change_pct", "eps_rev_30d_pct", "tags", "sec_status", "cik"]
+              "days_to_cover", "short_change_pct", "eps_rev_30d_pct", "tags", "sec_status", "cik", "short_status"]
     OUT.mkdir(parents=True, exist_ok=True)
     with open(OUT / "early_warning.csv", "w", newline="") as f:
         w = csv.DictWriter(f, fieldnames=fields, extrasaction="ignore")
@@ -312,7 +331,8 @@ def main() -> int:
         "version": "EARLY_WARNING v1.1",
         "fetched_at_utc": dt.datetime.now(dt.timezone.utc).strftime("%Y-%m-%dT%H:%M:%SZ"),
         "sources": ["SEC companyfacts", "SEC submissions (8-K items, Form 4)", "api.nasdaq.com short-interest"],
-        "n": len(rows), "flagged": sum(1 for r in rows if r["flags"])}, indent=1))
+        "n": len(rows), "flagged": sum(1 for r in rows if r["flags"]),
+        "short_interest_missing": sum(1 for r in rows if r.get("short_status") != "PRESENT")}, indent=1))
     return 0
 
 

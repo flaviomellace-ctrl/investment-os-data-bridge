@@ -15,6 +15,12 @@ Scrive:
 - data/current/estimate_revisions.csv  variazione del consenso EPS dell'anno in corso e del prossimo rispetto
   alla fotografia più vicina a 30 e 90 giorni prima (vuota finché l'archivio non ha quella profondità)
 Dati mancanti: vuoti con stato MISSING, mai zero.
+
+Base delle stime EPS (nota del 21/12/2026): i valori sono il consenso Zacks mostrato su nasdaq.com. La base Zacks
+non coincide ne' con l'EPS GAAP ne' con l'EPS "non-GAAP" della societa' (es. ADBE FY27: Zacks 22,87, guidance GAAP
+21,25-21,45, guidance non-GAAP 28,00-28,20; Zacks esclude in genere ammortamenti e voci non ricorrenti ma include la
+SBC: inferenza da verificare caso per caso). La colonna eps_basis lo dichiara in ogni riga: non confrontare questi
+valori con la guidance aziendale senza riconciliare la base. Le revisioni % (stessa fonte, stessa base) restano valide.
 """
 from __future__ import annotations
 
@@ -37,23 +43,55 @@ S.headers.update({"User-Agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) Apple
                                 "(KHTML, like Gecko) Chrome/124.0 Safari/537.36",
                   "Accept": "application/json, text/plain, */*", "Referer": "https://www.nasdaq.com/"})
 FIELDS = ["ticker", "snapshot_date", "fy0_end", "fy0_eps", "fy0_n", "fy0_high", "fy0_low", "fy1_end", "fy1_eps",
-          "fy1_n", "q0_end", "q0_eps", "q0_n", "target_mean", "target_high", "target_low", "rating", "status"]
+          "fy1_n", "q0_end", "q0_eps", "q0_n", "target_mean", "target_high", "target_low", "rating", "status",
+          "eps_basis"]
+EPS_BASIS = "Zacks consensus via nasdaq.com (non GAAP, non non-GAAP aziendale)"
 
 
 LAST_ERR = {}
+NET_FAIL_LIMIT = 12          # 22/12/2026: errori di rete consecutivi oltre i quali la fonte e' considerata irraggiungibile
+_NET = {"fails": 0}
+
+
+def source_down():
+    return _NET["fails"] >= NET_FAIL_LIMIT
 
 
 def get(url):
+    """Con la fonte irraggiungibile il job durava 90 minuti per 504 titoli e veniva annullato: ora si ferma subito."""
     for a in range(2):
+        if source_down():
+            return None
         try:
             r = S.get(url, timeout=12)
+            _NET["fails"] = 0
             if r.status_code == 200:
                 return r.json()
             LAST_ERR["e"] = f"HTTP {r.status_code}"
         except Exception as exc:
+            _NET["fails"] += 1
             LAST_ERR["e"] = type(exc).__name__
         time.sleep(1 + a)
     return None
+
+
+def eps_by_fiscal_end(row):
+    """{fine esercizio: EPS di consenso} di una riga dell'archivio, qualunque sia la colonna (fy0 o fy1)."""
+    return {row.get(f"{k}_end"): row.get(f"{k}_eps") for k in ("fy0", "fy1") if row.get(f"{k}_end")}
+
+
+def revision_pct(row, prev, key):
+    """Revisione % dell'EPS a parita' di ESERCIZIO, non di colonna.
+
+    22/12/2026: quando una societa' chiude l'anno, fy1 diventa fy0 e il confronto per colonna restava vuoto
+    (es. ADBE dopo il 09/12: Nov 2027 passa da fy1 a fy0). Vuoto se manca uno dei due dati o se la base non e' positiva.
+    """
+    if not prev:
+        return ""
+    new, old = row.get(f"{key}_eps"), eps_by_fiscal_end(prev).get(row.get(f"{key}_end"))
+    if new in ("", None) or old in ("", None) or float(old) <= 0:
+        return ""
+    return f"{(float(new) / float(old) - 1) * 100:.1f}"
 
 
 def num(x):
@@ -66,7 +104,7 @@ def num(x):
 
 
 def snap(sym):
-    row = {"ticker": sym, "snapshot_date": dt.date.today().isoformat()}
+    row = {"ticker": sym, "snapshot_date": dt.date.today().isoformat(), "eps_basis": EPS_BASIS}
     q = sym.replace(".", "/")
     f = get(f"https://api.nasdaq.com/api/analyst/{q}/earnings-forecast")
     d = (f or {}).get("data") or {}
@@ -149,13 +187,7 @@ def main() -> int:
             out[f"base_{lab}"] = d
             prev = o.get(r["ticker"])
             for k in ("fy0", "fy1"):
-                val = ""
-                if prev and prev.get(f"{k}_end") == r.get(f"{k}_end") and prev.get(f"{k}_eps") not in ("", None) \
-                        and r.get(f"{k}_eps") not in ("", None):
-                    a, b = float(r[f"{k}_eps"]), float(prev[f"{k}_eps"])
-                    if b > 0:
-                        val = f"{(a / b - 1) * 100:.1f}"
-                out[f"{k}_eps_rev_{lab}_pct"] = val
+                out[f"{k}_eps_rev_{lab}_pct"] = revision_pct(r, prev, k)
         rev.append(out)
     with open(CUR / "estimate_revisions.csv", "w", newline="") as f:
         w = csv.DictWriter(f, fieldnames=list(rev[0].keys()))

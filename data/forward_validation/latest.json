@@ -1,0 +1,161 @@
+{
+ "measured_at_utc": "2026-12-22T21:44:28Z",
+ "base_close": "2026-11-12",
+ "last_close": "2026-12-22",
+ "months": 1.3,
+ "judgement": "NESSUN GIUDIZIO prima di 12 mesi",
+ "n_universe": 504,
+ "n_measured": 501,
+ "missing": [
+  "2602335D",
+  "AES",
+  "TECH"
+ ],
+ "stopped": [],
+ "n_queue": 10,
+ "queue_mean_pct": 0.2,
+ "queue_median_pct": -3.7,
+ "universe_mean_pct": -2.3,
+ "universe_median_pct": -2.8,
+ "excess_vs_universe_mean_pts": 2.5,
+ "queue_above_universe_median": 5,
+ "random_portfolios_beaten_pct": 81.5,
+ "queue_mean_eur_pct": 4.1,
+ "universe_mean_eur_pct": 1.4,
+ "queue_crashes": [],
+ "universe_crashes": 0,
+ "queue": {
+  "SYF": {
+   "status": "PRESENT",
+   "base_date": "2026-11-12",
+   "base": 71.66,
+   "last_date": "2026-12-22",
+   "last": 62.69,
+   "ret_pct": -12.52,
+   "worst_pct": -17.18
+  },
+  "CMCSA": {
+   "status": "PRESENT",
+   "base_date": "2026-11-12",
+   "base": 24.8,
+   "last_date": "2026-12-22",
+   "last": 26.93,
+   "ret_pct": 8.59,
+   "worst_pct": -1.41
+  },
+  "AMP": {
+   "status": "PRESENT",
+   "base_date": "2026-11-12",
+   "base": 513.48,
+   "last_date": "2026-12-22",
+   "last": 476.05,
+   "ret_pct": -7.29,
+   "worst_pct": -11.34
+  },
+  "ADBE": {
+   "status": "PRESENT",
+   "base_date": "2026-11-12",
+   "base": 238.54,
+   "last_date": "2026-12-22",
+   "last": 205.89,
+   "ret_pct": -13.69,
+   "worst_pct": -16.94
+  },
+  "CHTR": {
+   "status": "PRESENT",
+   "base_date": "2026-11-12",
+   "base": 132.66,
+   "last_date": "2026-12-22",
+   "last": 175.69,
+   "ret_pct": 32.44,
+   "worst_pct": -3.57
+  },
+  "MGM": {
+   "status": "PRESENT",
+   "base_date": "2026-11-12",
+   "base": 33.24,
+   "last_date": "2026-12-22",
+   "last": 32.49,
+   "ret_pct": -2.26,
+   "worst_pct": -2.65
+  },
+  "TROW": {
+   "status": "PRESENT",
+   "base_date": "2026-11-12",
+   "base": 106.7,
+   "last_date": "2026-12-22",
+   "last": 93.99,
+   "ret_pct": -11.91,
+   "worst_pct": -14.72
+  },
+  "NEM": {
+   "status": "PRESENT",
+   "base_date": "2026-11-12",
+   "base": 112.35,
+   "last_date": "2026-12-22",
+   "last": 106.51,
+   "ret_pct": -5.19,
+   "worst_pct": -15.94
+  },
+  "FIX": {
+   "status": "PRESENT",
+   "base_date": "2026-11-12",
+   "base": 1128.09,
+   "last_date": "2026-12-22",
+   "last": 1173.11,
+   "ret_pct": 3.99,
+   "worst_pct": -7.59
+  },
+  "ANET": {
+   "status": "PRESENT",
+   "base_date": "2026-11-12",
+   "base": 206.63,
+   "last_date": "2026-12-22",
+   "last": 226.3,
+   "ret_pct": 9.52,
+   "worst_pct": -20.64
+  }
+ },
+ "benchmarks": {
+  "SPY": {
+   "name": "S&P 500 (SPY, USD, dividendi inclusi)",
+   "status": "PRESENT",
+   "base_date": "2026-11-12",
+   "base": 754.6596,
+   "last_date": "2026-12-22",
+   "last": 728.7,
+   "ret_pct": -3.4399,
+   "worst_pct": -9.0541
+  },
+  "IMIE.MI": {
+   "name": "MSCI ACWI IMI (IMIE, EUR)",
+   "status": "PRESENT",
+   "base_date": "2026-11-12",
+   "base": 11.8,
+   "last_date": "2026-12-22",
+   "last": 11.63,
+   "ret_pct": -1.4407,
+   "worst_pct": -7.2542
+  },
+  "EURUSD=X": {
+   "name": "cambio",
+   "status": "PRESENT",
+   "base_date": "2026-11-12",
+   "base": 1.1095,
+   "last_date": "2026-12-21",
+   "last": 1.0681,
+   "ret_pct": -3.7371,
+   "worst_pct": -3.8173
+  }
+ },
+ "paper_cash_alternative": {
+  "note": "IMIE dall'avvio del portafoglio simulato: costo dell'attesa in cassa",
+  "status": "PRESENT",
+  "base_date": "2026-11-20",
+  "base": 10.974,
+  "last_date": "2026-12-22",
+  "last": 11.63,
+  "ret_pct": 5.9778,
+  "worst_pct": -0.2734
+ }
+}
