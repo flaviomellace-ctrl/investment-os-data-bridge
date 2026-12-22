@@ -1,16 +1,16 @@
 ticker,date,close,prev_close,change_pct,status,source,fetched_at_utc
-SYF,2026-12-16,60.06,59.35,1.2,PRESENT,api.nasdaq.com historical,2026-12-17T11:15:02Z
-CMCSA,2026-12-16,25.59,25.79,-0.78,PRESENT,api.nasdaq.com historical,2026-12-17T11:15:02Z
-AMP,2026-12-16,455.33,455.24,0.02,PRESENT,api.nasdaq.com historical,2026-12-17T11:15:02Z
-ADBE,2026-12-16,201.28,198.12,1.59,PRESENT,api.nasdaq.com historical,2026-12-17T11:15:02Z
-CHTR,2026-12-16,172.35,173.47,-0.65,PRESENT,api.nasdaq.com historical,2026-12-17T11:15:02Z
-MGM,2026-12-16,32.56,32.64,-0.25,PRESENT,api.nasdaq.com historical,2026-12-17T11:15:02Z
-TROW,2026-12-16,92.1,92.29,-0.21,PRESENT,api.nasdaq.com historical,2026-12-17T11:15:02Z
-NEM,2026-12-16,102.86,103.05,-0.18,PRESENT,api.nasdaq.com historical,2026-12-17T11:15:02Z
-FIX,2026-12-16,1152.99,1104.16,4.42,PRESENT,api.nasdaq.com historical,2026-12-17T11:15:02Z
-ANET,2026-12-16,204.11,190.48,7.16,PRESENT,api.nasdaq.com historical,2026-12-17T11:15:02Z
-INTU,2026-12-16,269.89,273.0,-1.14,PRESENT,api.nasdaq.com historical,2026-12-17T11:15:02Z
-FISV,2026-12-16,47.12,46.82,0.64,PRESENT,api.nasdaq.com historical,2026-12-17T11:15:02Z
-KO,2026-12-16,93.14,93.33,-0.2,PRESENT,api.nasdaq.com historical,2026-12-17T11:15:02Z
-JNJ,2026-12-16,253.5,255.67,-0.85,PRESENT,api.nasdaq.com historical,2026-12-17T11:15:02Z
-TMO,2026-12-16,698.45,662.67,5.4,PRESENT,api.nasdaq.com historical,2026-12-17T11:15:02Z
+SYF,2026-12-22,62.69,62.67,0.03,PRESENT,query1.finance.yahoo.com chart (close non rettificata),2026-12-22T21:56:31Z
+CMCSA,2026-12-22,26.93,26.23,2.67,PRESENT,query1.finance.yahoo.com chart (close non rettificata),2026-12-22T21:56:31Z
+AMP,2026-12-22,476.05,472.32,0.79,PRESENT,query1.finance.yahoo.com chart (close non rettificata),2026-12-22T21:56:31Z
+ADBE,2026-12-22,205.89,202.61,1.62,PRESENT,query1.finance.yahoo.com chart (close non rettificata),2026-12-22T21:56:31Z
+CHTR,2026-12-22,175.69,174.92,0.44,PRESENT,query1.finance.yahoo.com chart (close non rettificata),2026-12-22T21:56:31Z
+MGM,2026-12-22,32.49,33.13,-1.93,PRESENT,query1.finance.yahoo.com chart (close non rettificata),2026-12-22T21:56:31Z
+TROW,2026-12-22,93.99,94.02,-0.03,PRESENT,query1.finance.yahoo.com chart (close non rettificata),2026-12-22T21:56:31Z
+NEM,2026-12-22,106.51,106.69,-0.17,PRESENT,query1.finance.yahoo.com chart (close non rettificata),2026-12-22T21:56:31Z
+FIX,2026-12-22,1173.11,1217.41,-3.64,PRESENT,query1.finance.yahoo.com chart (close non rettificata),2026-12-22T21:56:31Z
+ANET,2026-12-22,226.3,230.67,-1.89,PRESENT,query1.finance.yahoo.com chart (close non rettificata),2026-12-22T21:56:31Z
+INTU,2026-12-22,278.02,276.47,0.56,PRESENT,query1.finance.yahoo.com chart (close non rettificata),2026-12-22T21:56:31Z
+FISV,2026-12-22,49.21,48.72,1.01,PRESENT,query1.finance.yahoo.com chart (close non rettificata),2026-12-22T21:56:31Z
+KO,2026-12-22,93.28,92.78,0.54,PRESENT,query1.finance.yahoo.com chart (close non rettificata),2026-12-22T21:56:31Z
+JNJ,2026-12-22,254.42,254.43,-0.0,PRESENT,query1.finance.yahoo.com chart (close non rettificata),2026-12-22T21:56:31Z
+TMO,2026-12-22,718.05,721.57,-0.49,PRESENT,query1.finance.yahoo.com chart (close non rettificata),2026-12-22T21:56:31Z
