@@ -1,7 +1,7 @@
 {
- "finished_at_utc": "2026-12-17T09:13:47Z",
- "run_id": "50017145179",
- "requested_by": "decision-gate",
+ "finished_at_utc": "2026-12-22T22:06:08Z",
+ "run_id": "51181199529",
+ "requested_by": "verifica-dopo-unione-2",
  "prices": "success",
  "early_warning": "success",
  "sec_filings": "success"
