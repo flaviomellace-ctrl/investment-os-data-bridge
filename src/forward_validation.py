@@ -13,7 +13,9 @@ REGOLE FISSATE PRIMA DEL PRIMO CALCOLO (22/12/2026):
 - Rendimento totale in USD (chiusura rettificata per dividendi e frazionamenti), pesi uguali, senza ribilanciamento.
 - Confronto: media della lista contro media e mediana dell'universo; posizione della media della lista tra 10.000
   panieri casuali di pari numerosita' (seme fisso); titoli oltre -50% dal punto di partenza.
-- Un titolo senza prezzi recenti resta con l'ultimo prezzo disponibile e stato FERMO; senza dati e' MISSING ed e' elencato.
+- Un titolo senza prezzi recenti resta con l'ultimo prezzo disponibile e stato FERMO. Se la fonte lo cancella (ritiro dal
+  listino) si riporta l'ultima misura salvata in latest.csv, sempre come FERMO: chi sparisce non esce dal conto.
+  Chi non ha mai avuto un prezzo dal punto di partenza e' MISSING ed e' elencato.
 - Nessun giudizio prima di 12 mesi; confronto formale a 24 mesi (12/11/2028).
 
 Fonte: Yahoo Finance chart API (stessa funzione di margine_data.py), fonte singola.
@@ -79,6 +81,17 @@ def measure(s: dict[str, float], base: dt.date, today: dt.date) -> dict:
             "last": s[last], "ret_pct": (s[last] / b[1] - 1) * 100, "worst_pct": (min(after) / b[1] - 1) * 100}
 
 
+def carry_forward(rows: dict[str, dict], previous: list[dict]) -> dict[str, dict]:
+    """Titoli oggi senza dati ma misurati in passato: ultima misura nota, stato FERMO."""
+    out = dict(rows)
+    for r in previous:
+        t = r["ticker"]
+        if t in out and out[t]["status"] == "MISSING" and r["status"] in ("PRESENT", "FERMO"):
+            out[t] = {"status": "FERMO", "base_date": r["base_date"], "last_date": r["last_date"],
+                      **{k: float(r[k]) for k in ("base", "last", "ret_pct", "worst_pct")}}
+    return out
+
+
 def random_rank(universe: list[float], queue_mean: float, n: int, draws: int = DRAWS, seed: int = SEED) -> float:
     """Quota % di panieri casuali con media inferiore a quella della lista."""
     rng = random.Random(seed)
@@ -122,7 +135,9 @@ def main() -> int:
     with ThreadPoolExecutor(max_workers=4) as ex:
         got = {t: (s, e) for t, s, e in ex.map(one, uni + list(BENCH))}
     rows = {t: measure(got[t][0], BASE, today) for t in uni}
-    present = sum(r["status"] != "MISSING" for r in rows.values())
+    present = sum(r["status"] != "MISSING" for r in rows.values())   # copertura della sola fonte, prima del riporto
+    if (DIR / "latest.csv").exists():
+        rows = carry_forward(rows, list(csv.DictReader(open(DIR / "latest.csv"))))
     if present < 0.9 * len(uni):
         print(f"Copertura insufficiente: {present}/{len(uni)}. Nessun file scritto.")
         return 1

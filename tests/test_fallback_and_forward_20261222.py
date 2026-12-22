@@ -93,6 +93,15 @@ def test_forward_measure_and_missing():
     assert fv.measure({"2026-11-12": 5.0}, fv.BASE, dt.date(2026, 12, 22))["status"] == "FERMO"
 
 
+def test_forward_delisted_keeps_last_measure():
+    prev = [{"ticker": "A", "status": "PRESENT", "base_date": "2026-11-12", "base": "10", "last_date": "2027-01-15",
+             "last": "4", "ret_pct": "-60", "worst_pct": "-61"}, {"ticker": "B", "status": "MISSING"}]
+    rows = {"A": {"status": "MISSING"}, "B": {"status": "MISSING"}, "C": {"status": "PRESENT", "ret_pct": 1.0}}
+    out = fv.carry_forward(rows, prev)
+    assert out["A"]["status"] == "FERMO" and out["A"]["ret_pct"] == -60.0
+    assert out["B"] == {"status": "MISSING"} and out["C"]["ret_pct"] == 1.0
+
+
 def test_forward_summary_and_freeze_files():
     rows = {f"T{i}": {"status": "PRESENT", "ret_pct": float(i), "worst_pct": -60.0 if i == 0 else 0.0} for i in range(100)}
     rows["X"] = {"status": "MISSING"}
