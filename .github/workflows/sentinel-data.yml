@@ -71,12 +71,4 @@ jobs:
           PY
       - name: Commit
         run: |
-          git config user.name "investment-os-data-bridge[bot]"
-          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-          git add data/current/watchlist_prices.csv data/current/watchlist_history.csv \
-                  data/current/early_warning.csv data/current/early_warning_status.json \
-                  data/current/sec_filings_recent.csv data/current/sec_filings_status.json \
-                  data/current/sentinel_data_status.json 2>/dev/null || true
-          if git diff --cached --quiet; then echo "Nessuna modifica."; exit 0; fi
-          git commit -m "data: sentinel refresh $(date -u +'%Y-%m-%dT%H:%M:%SZ')"
-          for i in 1 2 3 4 5; do git pull --rebase -q && git push && break; sleep 5; done
+          bash .github/scripts/commit_data.sh "data: sentinel refresh $(date -u +'%Y-%m-%dT%H:%M:%SZ')" data/current/watchlist_prices.csv data/current/watchlist_history.csv data/current/early_warning.csv data/current/early_warning_status.json data/current/sec_filings_recent.csv data/current/sec_filings_status.json data/current/sentinel_data_status.json
