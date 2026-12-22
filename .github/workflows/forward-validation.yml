@@ -27,9 +27,4 @@ jobs:
       - run: python -u src/forward_validation.py
       - name: Commit
         run: |
-          git config user.name "investment-os-data-bridge[bot]"
-          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-          git add data/forward_validation
-          if git diff --cached --quiet; then echo "Nessuna modifica."; exit 0; fi
-          git commit -m "data: forward validation $(date -u +'%Y-%m-%d')"
-          for i in 1 2 3; do git pull --rebase -q && git push && break; sleep 5; done
+          bash .github/scripts/commit_data.sh "data: forward validation $(date -u +'%Y-%m-%dT%H:%M:%SZ')" data/forward_validation
