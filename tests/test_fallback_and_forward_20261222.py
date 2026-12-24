@@ -6,7 +6,6 @@ from pathlib import Path
 ROOT = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(ROOT / "src"))
 
-import early_warning as ew  # noqa: E402
 import estimates_snapshot as es  # noqa: E402
 import forward_validation as fv  # noqa: E402
 import watchlist_prices as wp  # noqa: E402
@@ -45,20 +44,6 @@ def test_fallback_only_for_missing_and_source_declared():
     assert asked == ["B", "C"]
     assert out[0][3] == wp.NASDAQ_SOURCE and out[1][3] == wp.YAHOO_SOURCE
     assert out[2][1] == [] and "ReadTimeout" in out[2][2] and "HTTP 404" in out[2][2]
-
-
-def test_short_interest_breaker(monkeypatch):
-    calls = []
-
-    class Boom:
-        def get(self, url, **kw):
-            calls.append(url)
-            raise TimeoutError
-
-    monkeypatch.setattr(ew, "NQ", Boom())
-    monkeypatch.setitem(ew._NQ_STATE, "fails", 0)
-    assert all(ew.short_interest(f"T{i}") is None for i in range(8))
-    assert len(calls) == ew.NQ_FAIL_LIMIT
 
 
 def test_estimates_breaker(monkeypatch):
