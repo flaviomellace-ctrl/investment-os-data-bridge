@@ -28,9 +28,19 @@ jobs:
         with:
           python-version: "3.12"
       - run: pip install "requests>=2.32,<3"
-      - run: python -u src/estimates_snapshot.py
+      - name: Snapshot
         env:
           EST_LIMIT: ${{ inputs.limit }}
+        # 24/12/2026: codice 75 = fonte esterna ferma. Avviso senza job rosso (niente email ogni notte): l'archivio vecchio
+        # resta segnalato da Health check. Qualunque altro errore fa fallire il job come prima.
+        run: |
+          rc=0
+          python -u src/estimates_snapshot.py || rc=$?
+          if [ "$rc" -eq 75 ]; then
+            echo "::warning::Fonte delle stime non raggiungibile: nessuna fotografia oggi, archivio invariato."
+            exit 0
+          fi
+          exit "$rc"
       - name: Commit
         run: |
           git config user.name "investment-os-data-bridge[bot]"
