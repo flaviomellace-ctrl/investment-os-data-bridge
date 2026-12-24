@@ -51,6 +51,8 @@ EPS_BASIS = "Zacks consensus via nasdaq.com (non GAAP, non non-GAAP aziendale)"
 LAST_ERR = {}
 NET_FAIL_LIMIT = 12          # 22/12/2026: errori di rete consecutivi oltre i quali la fonte e' considerata irraggiungibile
 _NET = {"fails": 0}
+EXIT_SOURCE_DOWN = 75        # 24/12/2026: fonte esterna ferma (solo errori di rete). Il workflow lo tratta come avviso, non come
+#                              guasto; il dato vecchio resta segnalato da health_check.py. Ogni altro errore esce con 1.
 
 
 def source_down():
@@ -160,7 +162,7 @@ def main() -> int:
                 print(i, row["ticker"], row["status"], row.get("fy0_eps", ""), LAST_ERR.get("e", ""), flush=True)
     if not any(r["status"] == "PRESENT" for r in rows):
         print("Fonte non raggiungibile: nessuna stima", LAST_ERR, flush=True)
-        return 1
+        return EXIT_SOURCE_DOWN if source_down() else 1
     if lim:
         return 0
     ARCH.mkdir(parents=True, exist_ok=True)
