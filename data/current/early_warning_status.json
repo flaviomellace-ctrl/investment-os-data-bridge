@@ -1,12 +1,12 @@
 {
  "version": "EARLY_WARNING v1.1",
- "fetched_at_utc": "2026-12-24T02:39:43Z",
+ "fetched_at_utc": "2026-12-24T07:42:34Z",
  "sources": [
   "SEC companyfacts",
   "SEC submissions (8-K items, Form 4)",
-  "api.nasdaq.com short-interest"
+  "FINRA consolidated short interest"
  ],
  "n": 15,
- "flagged": 7,
- "short_interest_missing": 15
+ "flagged": 8,
+ "short_interest_missing": 0
 }
