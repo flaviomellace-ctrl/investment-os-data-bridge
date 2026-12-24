@@ -24,7 +24,7 @@ jobs:
       - name: Verify tracked files unchanged
         run: git diff --exit-code
       - name: Save audit evidence
-        uses: actions/upload-artifact@v4
+        uses: actions/upload-artifact@v7
         with:
           name: r10m-prevalidation-integrity-${{ github.run_id }}-${{ github.run_attempt }}
           path: ${{ runner.temp }}/r10m-audit
