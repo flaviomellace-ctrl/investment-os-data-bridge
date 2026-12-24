@@ -19,8 +19,7 @@ Integrity rules:
 24/12/2026 (approvato da Flavio): se Nasdaq non risponde, i dati di mercato di TUTTE le righe diventano MISSING (mai il
 valore vecchio, mai una stima) e lo script esce con codice 75. Il workflow salva comunque i fondamentali SEC gia'
 calcolati nei passaggi precedenti, che prima andavano persi. FMP non viene usato al posto dell'intero listino: resta la
-riserva per singole righe incomplete. L'eta' dell'ultimo dato di mercato buono sta nel manifest
-(last_present_at_utc) ed e' controllata da health_check.py.
+riserva per singole righe incomplete. Finche' manca, health_check.py lo segnala come problema.
 """
 
 from __future__ import annotations
@@ -402,6 +401,19 @@ def coverage_pct(df: pd.DataFrame) -> float:
     return round(float(ok.mean() * 100), 1)
 
 
+def last_present_at(fundamentals: pd.DataFrame) -> str | None:
+    """Data dell'ultimo dato di mercato buono ancora nel file, letta prima di svuotarlo.
+
+    Il manifest non basta: bridge.py lo riscrive da zero a ogni esecuzione, prima di BR-05. None = non piu' ricavabile
+    (dato gia' MISSING da un'esecuzione precedente): resta nella storia git.
+    """
+    need = {"market_data_status", "market_data_retrieved_at_utc"}
+    if not need <= set(fundamentals.columns):
+        return None
+    ok = fundamentals.loc[fundamentals["market_data_status"].eq("PRESENT"), "market_data_retrieved_at_utc"].dropna()
+    return str(ok.max()) if len(ok) else None
+
+
 def merge_market_data(
     fundamentals: pd.DataFrame,
     market: pd.DataFrame,
@@ -547,13 +559,8 @@ def main() -> int:
     # schema already written by upstream enrichments (for example BR-03 = 1.3).
     preserve_manifest_schema(manifest)
 
-    previous = manifest.get("br05_market_enrichment") or {}
     updated_at = now_iso()
-    last_present = (
-        previous.get("last_present_at_utc") or previous.get("updated_at_utc")
-        if source_down
-        else updated_at
-    )
+    last_present = last_present_at(fundamentals) if source_down else updated_at
 
     manifest["br05_market_enrichment"] = {
         "schema": SCHEMA,
@@ -597,7 +604,7 @@ def main() -> int:
     if source_down:
         print(
             f"BR-05: Nasdaq non disponibile ({nasdaq_meta['error']}). Prezzo e market cap MISSING per tutte le "
-            f"{len(enriched)} righe; ultimo dato buono {last_present}. Fondamentali SEC conservati."
+            f"{len(enriched)} righe; ultimo dato buono {last_present or 'non ricavabile dal file'}. Fondamentali SEC conservati."
         )
         return EXIT_SOURCE_DOWN
 
