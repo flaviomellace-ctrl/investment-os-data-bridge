@@ -15,6 +15,12 @@ Integrity rules:
 - FMP_API_KEY is read only from the environment and is never printed/written.
 - MISSING is never converted to zero.
 - No BQS, IOS, ranking, deep dive, or recommendation is computed here.
+
+24/12/2026 (approvato da Flavio): se Nasdaq non risponde, i dati di mercato di TUTTE le righe diventano MISSING (mai il
+valore vecchio, mai una stima) e lo script esce con codice 75. Il workflow salva comunque i fondamentali SEC gia'
+calcolati nei passaggi precedenti, che prima andavano persi. FMP non viene usato al posto dell'intero listino: resta la
+riserva per singole righe incomplete. L'eta' dell'ultimo dato di mercato buono sta nel manifest
+(last_present_at_utc) ed e' controllata da health_check.py.
 """
 
 from __future__ import annotations
@@ -60,6 +66,7 @@ TIMEOUT_SECONDS = 45
 FMP_REQUEST_DELAY_SECONDS = 0.35
 MAX_FMP_RETRIES = 3
 MIN_WRITE_COVERAGE_PCT = 98.0
+EXIT_SOURCE_DOWN = 75
 
 
 def now_iso() -> str:
@@ -189,6 +196,26 @@ def fetch_nasdaq_bulk(
             "market_cap": market_cap,
         }
 
+    return market, meta
+
+
+def nasdaq_or_unavailable(
+    session: requests.Session,
+    retrieved_at: str,
+) -> tuple[dict[str, dict], dict]:
+    """fetch_nasdaq_bulk senza eccezioni di rete: fonte ferma = ({}, meta con il motivo)."""
+    try:
+        market, meta = fetch_nasdaq_bulk(session=session, retrieved_at=retrieved_at)
+    except requests.RequestException as exc:
+        return {}, {
+            "http_status": None,
+            "rows_returned": 0,
+            "retrieved_at_utc": retrieved_at,
+            "error": type(exc).__name__,
+        }
+    if meta["http_status"] != 200 or not market:
+        meta["error"] = f"HTTP {meta['http_status']}, righe {meta['rows_returned']}"
+        return {}, meta
     return market, meta
 
 
@@ -482,30 +509,28 @@ def main() -> int:
     retrieved_at = now_iso()
 
     nasdaq_session = requests.Session()
-    nasdaq_market, nasdaq_meta = fetch_nasdaq_bulk(
+    nasdaq_market, nasdaq_meta = nasdaq_or_unavailable(
         session=nasdaq_session,
         retrieved_at=retrieved_at,
     )
+    source_down = not nasdaq_market
 
-    if nasdaq_meta["http_status"] != 200 or not nasdaq_market:
-        raise SystemExit(
-            "BR-05 NON scritto: Nasdaq bulk non disponibile. "
-            "Nessun file data/current modificato."
+    if source_down:
+        market = pd.DataFrame()
+        fallback_meta = {"requested": 0, "completed": 0, "http_statuses": {}}
+    else:
+        api_key = os.getenv("FMP_API_KEY", "").strip()
+        market, fallback_meta = build_market_frame(
+            fundamentals=fundamentals,
+            nasdaq_market=nasdaq_market,
+            api_key=api_key,
+            retrieved_at=retrieved_at,
         )
-
-    api_key = os.getenv("FMP_API_KEY", "").strip()
-
-    market, fallback_meta = build_market_frame(
-        fundamentals=fundamentals,
-        nasdaq_market=nasdaq_market,
-        api_key=api_key,
-        retrieved_at=retrieved_at,
-    )
 
     enriched = merge_market_data(fundamentals, market)
     pct = coverage_pct(enriched)
 
-    if pct < MIN_WRITE_COVERAGE_PCT:
+    if not source_down and pct < MIN_WRITE_COVERAGE_PCT:
         raise SystemExit(
             f"BR-05 NON scritto. Copertura={pct:.1f}% "
             f"< {MIN_WRITE_COVERAGE_PCT:.1f}%. "
@@ -522,9 +547,19 @@ def main() -> int:
     # schema already written by upstream enrichments (for example BR-03 = 1.3).
     preserve_manifest_schema(manifest)
 
+    previous = manifest.get("br05_market_enrichment") or {}
+    updated_at = now_iso()
+    last_present = (
+        previous.get("last_present_at_utc") or previous.get("updated_at_utc")
+        if source_down
+        else updated_at
+    )
+
     manifest["br05_market_enrichment"] = {
         "schema": SCHEMA,
-        "updated_at_utc": now_iso(),
+        "updated_at_utc": updated_at,
+        "market_data_status": "MISSING" if source_down else "PRESENT",
+        "last_present_at_utc": last_present,
         "coverage_price_and_market_cap_pct": pct,
         "primary_source": "NASDAQ_PUBLIC_SCREENER",
         "primary_endpoint": NASDAQ_URL,
@@ -537,6 +572,7 @@ def main() -> int:
             "Market cap is never reconstructed from bridge share count.",
             "Missing price/market cap remains MISSING, never zero.",
             "FMP is used only as fallback for Nasdaq missing/incomplete rows.",
+            "If Nasdaq is unavailable every market field is MISSING; SEC fundamentals are still saved.",
             "The API key is never written to repository files.",
             "This enrichment does not compute BQS, IOS, rankings, or recommendations.",
             "BR-05 never downgrades a newer manifest schema version.",
@@ -557,6 +593,13 @@ def main() -> int:
             }
 
     bridge.write_json_atomic(MANIFEST_PATH, manifest)
+
+    if source_down:
+        print(
+            f"BR-05: Nasdaq non disponibile ({nasdaq_meta['error']}). Prezzo e market cap MISSING per tutte le "
+            f"{len(enriched)} righe; ultimo dato buono {last_present}. Fondamentali SEC conservati."
+        )
+        return EXIT_SOURCE_DOWN
 
     print(
         f"OK — BR-05 completato. "

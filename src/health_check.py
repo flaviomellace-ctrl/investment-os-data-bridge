@@ -58,6 +58,14 @@ def fundamentals():
     return ts, ""
 
 
+def market_weekly():
+    """24/12/2026: eta' dell'ultimo dato di mercato buono, non dell'ultima esecuzione (che puo' averlo segnato MISSING)."""
+    b = json.load(open(CUR / "manifest.json"))["br05_market_enrichment"]
+    down = b.get("market_data_status") == "MISSING"
+    return b.get("last_present_at_utc") or b["updated_at_utc"], (
+        "ora MISSING: Nasdaq non risponde" if down else f"copertura {b['coverage_price_and_market_cap_pct']}%")
+
+
 def price_session():
     """07/12/2026: i prezzi devono essere dell'ultima seduta NYSE chiusa, non solo 'recenti'."""
     rows = list(csv.DictReader(open(CUR / "watchlist_prices.csv")))
@@ -96,6 +104,7 @@ check("Archivio stime", estimates, slack + 1)
 check("Filing SEC recenti", filings, slack + 0.5)
 price_session()
 check("Fondamentali S&P 500 (settimanale)", fundamentals, 8)
+check("Prezzo e capitalizzazione S&P 500 (settimanale)", market_weekly, 8)
 
 report = ["# Salute dei dati automatici", f"Controllo: {NOW.strftime('%Y-%m-%d %H:%M UTC')}", ""]
 report += ["## Problemi"] + [f"- {p}" for p in problems] if problems else ["Nessun problema."]
