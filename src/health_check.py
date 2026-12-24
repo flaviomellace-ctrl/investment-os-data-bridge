@@ -20,11 +20,17 @@ def age_days(ts):
     return (NOW - t).total_seconds() / 86400
 
 
+class MissingSource(Exception):
+    """Dato dichiarato MISSING dallo script che lo produce: il messaggio va nel rapporto cosi' com'e'."""
+
+
 def check(name, fn, max_days):
     try:
         ts, detail = fn()
         a = age_days(ts)
         (problems if a > max_days else ok).append(f"{name}: aggiornato {ts} ({a:.1f} giorni fa) {detail}".strip())
+    except MissingSource as exc:
+        problems.append(f"{name}: {exc}")
     except Exception as exc:
         problems.append(f"{name}: illeggibile o assente ({type(exc).__name__})")
 
@@ -56,6 +62,14 @@ def fundamentals():
     m = json.load(open(CUR / "manifest.json"))
     ts = m.get("generated_at_utc") or m.get("generated_at") or m.get("updated_at_utc")
     return ts, ""
+
+
+def market_weekly():
+    """24/12/2026: MISSING e' sempre un problema, anche se l'esecuzione che lo ha registrato e' recente."""
+    b = json.load(open(CUR / "manifest.json"))["br05_market_enrichment"]
+    if b.get("market_data_status") == "MISSING":
+        raise MissingSource(f"MISSING, Nasdaq non risponde; ultimo dato buono {b.get('last_present_at_utc') or 'nella storia git'}")
+    return b["updated_at_utc"], f"copertura {b['coverage_price_and_market_cap_pct']}%"
 
 
 def price_session():
@@ -96,6 +110,7 @@ check("Archivio stime", estimates, slack + 1)
 check("Filing SEC recenti", filings, slack + 0.5)
 price_session()
 check("Fondamentali S&P 500 (settimanale)", fundamentals, 8)
+check("Prezzo e capitalizzazione S&P 500 (settimanale)", market_weekly, 8)
 
 report = ["# Salute dei dati automatici", f"Controllo: {NOW.strftime('%Y-%m-%d %H:%M UTC')}", ""]
 report += ["## Problemi"] + [f"- {p}" for p in problems] if problems else ["Nessun problema."]

@@ -62,7 +62,16 @@ jobs:
       - name: Enrich BR-05 market data
         env:
           FMP_API_KEY: ${{ secrets.FMP_API_KEY }}
-        run: python src/enrich_br05_market.py
+        # 24/12/2026: codice 75 = Nasdaq fermo. I dati di mercato restano MISSING e i fondamentali SEC si salvano lo stesso.
+        # Qualunque altro errore ferma il job prima del salvataggio, come prima.
+        run: |
+          rc=0
+          python src/enrich_br05_market.py || rc=$?
+          if [ "$rc" -eq 75 ]; then
+            echo "::warning::Nasdaq non raggiungibile: prezzo e capitalizzazione MISSING, fondamentali SEC salvati."
+            exit 0
+          fi
+          exit "$rc"
 
       - name: Create Claude-friendly chunks
         run: python src/split_for_claude.py
