@@ -7,7 +7,9 @@ Per ogni titolo di data/watchlist_tickers.txt (portafoglio, lista d'attesa, coda
    e somma degli ultimi 4 trimestri (TTM) contro i 4 precedenti, per ricavi, utile operativo, utile netto.
 2. 8-K degli ultimi 30 giorni con le voci (items) dichiarate.
 3. Form 4 degli ultimi 90 giorni: acquisti (codice P) e vendite (codice S) sul mercato dei dirigenti, in USD.
-4. Short interest (API pubblica Nasdaq): ultimo dato e variazione rispetto a circa un mese prima.
+4. Short interest (FINRA, dato ufficiale): ultimo dato e variazione rispetto a circa un mese prima.
+   24/12/2026: prima si leggeva da Nasdaq, che ripubblica gli stessi dati FINRA ma solo per i titoli quotati al Nasdaq e
+   dal 17/12 non risponde ai server GitHub. Una sola richiesta per tutti i titoli, senza chiave. Regola SHORT_SU invariata.
 
 Soglie fisse v1.0 (non si cambiano senza approvazione):
 - TRIM_DETERIORO: utile operativo (o utile netto se manca) ultimo trimestre < -20% sull'anno prima,
@@ -44,10 +46,8 @@ EMAIL = os.getenv("SEC_CONTACT_EMAIL", "").strip()
 SEC = requests.Session()
 SEC.headers.update({"User-Agent": f"InvestmentOSDataBridge/1.0 {EMAIL}" if EMAIL else
                     "InvestmentOSDataBridge/1.0 contact-missing", "Accept-Encoding": "gzip, deflate"})
-NQ = requests.Session()
-NQ.headers.update({"User-Agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 "
-                                 "(KHTML, like Gecko) Chrome/124.0 Safari/537.36",
-                   "Accept": "application/json, text/plain, */*", "Referer": "https://www.nasdaq.com/"})
+FINRA_URL = "https://api.finra.org/data/group/otcMarket/name/consolidatedShortInterest"
+SHORT_MAX_AGE_DAYS = 45      # FINRA pubblica due volte al mese: oltre, il dato e' STALE e SHORT_SU non si valuta
 TODAY = dt.date.today()
 
 REV_TAGS = ["Revenues", "RevenueFromContractWithCustomerExcludingAssessedTax",
@@ -194,40 +194,42 @@ def eightk(sub):
     return items
 
 
-NQ_FAIL_LIMIT = 3            # 22/12/2026: dopo 3 titoli senza risposta la fonte short interest non si interroga piu'
-_NQ_STATE = {"fails": 0}
+def finra_short(tickers):
+    """{ticker: righe FINRA dalla piu' recente} con una richiesta sola; {} se la fonte non risponde."""
+    body = {"limit": 5000,
+            "domainFilters": [{"fieldName": "symbolCode", "values": list(tickers)}],
+            "dateRangeFilters": [{"fieldName": "settlementDate", "endDate": TODAY.isoformat(),
+                                  "startDate": (TODAY - dt.timedelta(days=100)).isoformat()}]}
+    for a in range(2):
+        try:
+            r = requests.post(FINRA_URL, json=body, headers={"Accept": "application/json"}, timeout=(5, 30))
+            if r.status_code == 200:
+                out = {}
+                for x in r.json():
+                    if x.get("settlementDate") and x.get("currentShortPositionQuantity"):
+                        out.setdefault(x["symbolCode"], []).append(x)
+                for v in out.values():
+                    v.sort(key=lambda x: x["settlementDate"], reverse=True)
+                return out
+            print("FINRA short interest: HTTP", r.status_code)
+        except Exception as exc:
+            print("FINRA short interest:", type(exc).__name__)
+        time.sleep(2 + a)
+    return {}
 
 
-def nq_get(url, **kw):
-    """Una sola richiesta breve per titolo, con interruttore: lo short interest non deve bloccare i campanelli SEC."""
-    if _NQ_STATE["fails"] >= NQ_FAIL_LIMIT:
+def short_interest(rows):
+    """(data, posizione, giorni per coprire, variazione % su due rilevazioni prima, stato). Righe dalla piu' recente."""
+    if not rows:
         return None
-    try:
-        r = NQ.get(url, timeout=(5, 15), **kw)
-        _NQ_STATE["fails"] = 0
-        return r if r.status_code == 200 else None
-    except Exception:
-        _NQ_STATE["fails"] += 1
-        return None
-
-
-def short_interest(sym):
-    r = nq_get(f"https://api.nasdaq.com/api/quote/{sym}/short-interest", params={"assetClass": "stocks"})
-    if not r:
-        return None
-    try:
-        rows = ((r.json().get("data") or {}).get("shortInterestTable") or {}).get("rows") or []
-        num = lambda s: float(str(s).replace(",", "")) if s not in (None, "", "N/A") else None
-        pts = [(x.get("settlementDate"), num(x.get("interest")), num(x.get("daysToCover"))) for x in rows]
-        pts = [p for p in pts if p[1]]
-        if not pts:
-            return None
-        last = pts[0]
-        prev = pts[2] if len(pts) > 2 else (pts[1] if len(pts) > 1 else None)
-        ch = (last[1] / prev[1] - 1) * 100 if prev and prev[1] else None
-        return last[0], last[1], last[2], ch
-    except Exception:
-        return None
+    last = rows[0]
+    prev = rows[2] if len(rows) > 2 else (rows[1] if len(rows) > 1 else None)
+    qty = float(last["currentShortPositionQuantity"])
+    split = any(x.get("stockSplitFlag") for x in rows[:2])       # frazionamento nel periodo: quantita' non confrontabili
+    ch = (qty / float(prev["currentShortPositionQuantity"]) - 1) * 100 if prev and not split else None
+    stale = (TODAY - dt.date.fromisoformat(last["settlementDate"])).days > SHORT_MAX_AGE_DAYS
+    dtc = last.get("daysToCoverQuantity")
+    return last["settlementDate"], qty, float(dtc) if dtc is not None else None, ch, "STALE" if stale else "PRESENT"
 
 
 def fmt(x, nd=1):
@@ -243,6 +245,7 @@ def main() -> int:
         REVISIONS.update({r["ticker"]: r for r in csv.DictReader(open(rp))})
     tickers = [t.strip().upper() for t in TICKERS.read_text().splitlines() if t.strip() and not t.startswith("#")]
     cmap = cik_map()
+    shorts = finra_short(tickers)
     rows = []
     for t in tickers:
         row = {"ticker": t}
@@ -296,12 +299,12 @@ def main() -> int:
             row["sec_status"] = "PRESENT" if facts else "MISSING"
         else:
             row["sec_status"] = "MISSING (CIK)"
-        si = short_interest(t)
+        si = short_interest(shorts.get(t))
         if si:
             row["short_date"], row["short_interest"], row["days_to_cover"] = si[0], f"{si[1]:.0f}", fmt(si[2])
             row["short_change_pct"] = fmt(si[3])
-            row["short_status"] = "PRESENT"
-            if si[3] is not None and si[3] >= 30:
+            row["short_status"] = si[4]
+            if si[4] == "PRESENT" and si[3] is not None and si[3] >= 30:
                 flags.append("SHORT_SU")
         else:
             row["short_date"] = row["short_interest"] = row["days_to_cover"] = row["short_change_pct"] = ""
@@ -330,7 +333,7 @@ def main() -> int:
     (OUT / "early_warning_status.json").write_text(json.dumps({
         "version": "EARLY_WARNING v1.1",
         "fetched_at_utc": dt.datetime.now(dt.timezone.utc).strftime("%Y-%m-%dT%H:%M:%SZ"),
-        "sources": ["SEC companyfacts", "SEC submissions (8-K items, Form 4)", "api.nasdaq.com short-interest"],
+        "sources": ["SEC companyfacts", "SEC submissions (8-K items, Form 4)", "FINRA consolidated short interest"],
         "n": len(rows), "flagged": sum(1 for r in rows if r["flags"]),
         "short_interest_missing": sum(1 for r in rows if r.get("short_status") != "PRESENT")}, indent=1))
     return 0
