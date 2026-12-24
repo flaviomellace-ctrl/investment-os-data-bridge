@@ -20,11 +20,17 @@ def age_days(ts):
     return (NOW - t).total_seconds() / 86400
 
 
+class MissingSource(Exception):
+    """Dato dichiarato MISSING dallo script che lo produce: il messaggio va nel rapporto cosi' com'e'."""
+
+
 def check(name, fn, max_days):
     try:
         ts, detail = fn()
         a = age_days(ts)
         (problems if a > max_days else ok).append(f"{name}: aggiornato {ts} ({a:.1f} giorni fa) {detail}".strip())
+    except MissingSource as exc:
+        problems.append(f"{name}: {exc}")
     except Exception as exc:
         problems.append(f"{name}: illeggibile o assente ({type(exc).__name__})")
 
@@ -59,11 +65,11 @@ def fundamentals():
 
 
 def market_weekly():
-    """24/12/2026: eta' dell'ultimo dato di mercato buono, non dell'ultima esecuzione (che puo' averlo segnato MISSING)."""
+    """24/12/2026: MISSING e' sempre un problema, anche se l'esecuzione che lo ha registrato e' recente."""
     b = json.load(open(CUR / "manifest.json"))["br05_market_enrichment"]
-    down = b.get("market_data_status") == "MISSING"
-    return b.get("last_present_at_utc") or b["updated_at_utc"], (
-        "ora MISSING: Nasdaq non risponde" if down else f"copertura {b['coverage_price_and_market_cap_pct']}%")
+    if b.get("market_data_status") == "MISSING":
+        raise MissingSource(f"MISSING, Nasdaq non risponde; ultimo dato buono {b.get('last_present_at_utc') or 'nella storia git'}")
+    return b["updated_at_utc"], f"copertura {b['coverage_price_and_market_cap_pct']}%"
 
 
 def price_session():
