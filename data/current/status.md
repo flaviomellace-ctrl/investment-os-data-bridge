@@ -1,6 +1,6 @@
 # Investment OS Data Bridge — stato
 
-Aggiornato: **2026-12-14T22:35:14+00:00**
+Aggiornato: **2026-12-24T07:00:42+00:00**
 
 - Righe universo equity-like: **504**
 - Ticker con CIK SEC mappato: **99.8%**
@@ -46,7 +46,7 @@ La copertura qui è una misura tecnica, non un BQS. Metriche non appropriate a u
 
 - Fonte primaria market data: **Nasdaq public stock screener**
 - Fallback: **FMP stable single-symbol quote, solo per righe mancanti/incomplete**
-- Prezzo + market cap direttamente disponibili: **99.2%**
+- Prezzo + market cap direttamente disponibili: **0.0%**
 - Market cap ricostruita da bridge shares: **NO**
 - `MISSING` resta `MISSING`: nessuna assenza è convertita in zero.
-- Source counts: **{"MISSING": 4, "NASDAQ_PUBLIC_SCREENER": 500}**
+- Source counts: **{"MISSING": 504}**
