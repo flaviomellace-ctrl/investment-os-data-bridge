@@ -1,7 +1,7 @@
 {
- "finished_at_utc": "2026-12-24T21:28:36Z",
- "run_id": "51669590488",
- "requested_by": "daily-sentinel",
+ "finished_at_utc": "2026-12-25T02:36:05Z",
+ "run_id": "51710005880",
+ "requested_by": "schedule",
  "prices": "success",
  "early_warning": "success",
  "sec_filings": "success"
