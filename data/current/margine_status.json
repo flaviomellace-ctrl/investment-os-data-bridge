@@ -1,5 +1,5 @@
 {
- "fetched_at_utc": "2026-12-25T12:36:33Z",
+ "fetched_at_utc": "2026-12-26T06:49:52Z",
  "source": "Yahoo Finance chart API (adjclose dove disponibile)",
  "present": 94,
  "total": 96,
@@ -24,7 +24,7 @@
   "BAMI.MI": "PRESENT",
   "PST.MI": "PRESENT",
   "CPR.MI": "PRESENT",
-  "REC.MI": "MISSING settimanale ()",
+  "REC.MI": "MISSING (serie corta)",
   "DIA.MI": "PRESENT",
   "BC.MI": "PRESENT",
   "IP.MI": "PRESENT",
