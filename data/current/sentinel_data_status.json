@@ -1,7 +1,7 @@
 {
- "finished_at_utc": "2026-12-31T09:11:54Z",
- "run_id": "52936876700",
- "requested_by": "decision-gate",
+ "finished_at_utc": "2026-12-31T21:28:31Z",
+ "run_id": "53040709209",
+ "requested_by": "daily-sentinel",
  "prices": "success",
  "early_warning": "success",
  "sec_filings": "success"
