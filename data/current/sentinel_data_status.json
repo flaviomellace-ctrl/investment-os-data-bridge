@@ -1,7 +1,7 @@
 {
- "finished_at_utc": "2027-01-01T09:11:52Z",
- "run_id": "53117229833",
- "requested_by": "decision-gate",
+ "finished_at_utc": "2027-01-02T02:45:02Z",
+ "run_id": "53237249186",
+ "requested_by": "schedule",
  "prices": "success",
  "early_warning": "success",
  "sec_filings": "success"
